@@ -44,18 +44,33 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+class Server(ThreadingHTTPServer):
+    allow_reuse_address = False  # on Windows, reuse would let two programs share one port
+    daemon_threads = True
+
+
+def open_server(first_port):
+    """Uses the first free port, because another program may already have the usual one."""
+    for port in range(first_port, first_port + 20):
+        try:
+            return Server(("127.0.0.1", port), Handler), port
+        except OSError:
+            continue
+    raise SystemExit(f"Ports {first_port} to {first_port + 19} are all in use. Try: python app.py --port 9500")
+
+
 if __name__ == "__main__":
     options = argparse.ArgumentParser()
     options.add_argument("--cpu", action="store_true", help="do not use the graphics card")
-    options.add_argument("--port", type=int, default=8080)
+    options.add_argument("--port", type=int, default=8765)
     options.add_argument("--no-browser", action="store_true")
     options = options.parse_args()
 
-    print("Reading the document and starting the model. This takes up to a minute...")
+    server, port = open_server(options.port)
+    print("Reading the document and starting the model. This takes up to a minute...", flush=True)
     assistant = Assistant(cpu_only=options.cpu)
-    server = ThreadingHTTPServer(("127.0.0.1", options.port), Handler)
-    address = f"http://127.0.0.1:{options.port}"
-    print(f"Ready: {address}   (press Ctrl+C to stop)")
+    address = f"http://127.0.0.1:{port}"
+    print(f"Ready: {address}   (press Ctrl+C to stop)", flush=True)
     if not options.no_browser:
         webbrowser.open(address)
     try:

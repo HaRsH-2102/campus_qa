@@ -25,7 +25,7 @@ def read_passages(pdf_path):
         text = PAGE_HEADER.sub("", page.extract_text() or "")
         lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.splitlines()]
         lines = [line for line in lines if line]
-        printed = lines.pop(0) if lines and lines[0].isdigit() else ""
+        printed = lines.pop(0) if lines and lines[0] == str(page_number - 1) else ""
         text = "\n".join(lines)
         if len(text) < 60:  # blank pages and chapter dividers
             continue
