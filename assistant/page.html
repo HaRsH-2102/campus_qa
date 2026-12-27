@@ -46,7 +46,7 @@ const make = (tag, text, cls) => { const e = document.createElement(tag); if (te
 
 for (const text of ["How long is the induction program?",
                     "A student scores 75% in internals but 35% in the end semester exam. Do they pass?",
-                    "How many credits is Project II worth? Is the document consistent?",
+                    "How often must an industrial visit be arranged for students?",
                     "What is the annual tuition fee?"]) {
   const b = make("button", text); b.type = "button"
   b.onclick = () => { byId("question").value = text; byId("form").requestSubmit() }
