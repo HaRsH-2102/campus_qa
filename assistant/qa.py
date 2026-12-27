@@ -24,14 +24,20 @@ Quote [passage number]: "the exact words or table row, copied from that passage,
 Answer: one to three short, complete sentences that answer the question.
 
 Rules:
-- Use a second Quote line if you need a second passage. If two passages disagree, quote both and say in the answer that the document is inconsistent.
+- Use a second Quote line only if you need a second passage. If two passages disagree, quote both and say in the answer that the document is inconsistent.
 - For yes or no questions, start the answer with Yes or No.
 - For a range table, pick the row whose range contains the number asked about.
 - The quote must be about the exact thing in the question. A rule or number about something else is not an answer.
 - If the passages do not state the answer, reply only: {NOT_FOUND}
 - Never use outside knowledge and never guess a number, name or date."""
 
-PROMPTS = {"cite_first": CITE_FIRST, "quote_first": QUOTE_FIRST}
+# A grammar is a template the model cannot leave: either the refusal, or one or two quotes and then an answer.
+QUOTE_FIRST_SHAPE = f'''
+root   ::= "{NOT_FOUND}" | quote quote? "Answer: " [^\\n]+
+quote  ::= "Quote [" [1-5] "]: \\"" [^"\\n]+ "\\"\\n"
+'''
+
+PROMPTS = {"cite_first": (CITE_FIRST, None), "quote_first": (QUOTE_FIRST, QUOTE_FIRST_SHAPE)}
 REFUSAL = re.compile(r"\bnot (?:in|given in|stated in|specified in|mentioned in|found in|provided in) the "
                      r"(?:document|passages?)", re.I)
 
@@ -78,7 +84,8 @@ class Assistant:
         started = time.perf_counter()
         found = self.find(question)
         listing = "\n\n".join(f"[{n}] (page {p.page})\n{p.text}" for n, p in enumerate(found, 1))
-        reply = self.chat.reply(PROMPTS[self.prompt], f"Passages:\n{listing}\n\nQuestion: {question}")
+        rules, shape = PROMPTS[self.prompt]
+        reply = self.chat.reply(rules, f"Passages:\n{listing}\n\nQuestion: {question}", shape)
         answer, quotes = read_reply(reply, found)
         cited = {q["number"] for q in quotes} | {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
         refused = bool(REFUSAL.search(answer))

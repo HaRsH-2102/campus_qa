@@ -76,10 +76,10 @@ class ChatModel(LocalModel):
     def __init__(self, cpu_only=False):
         super().__init__(CHAT_MODEL, ["-c", "4096", "-np", "1", "--cache-ram", "0"], cpu_only)
 
-    def reply(self, system, user):
+    def reply(self, system, user, grammar=None):
         result = self.post("/v1/chat/completions", {
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-            "temperature": 0, "seed": 1, "max_tokens": 300})
+            "temperature": 0, "seed": 1, "max_tokens": 300, **({"grammar": grammar} if grammar else {})})
         return result["choices"][0]["message"]["content"].strip()
 
 

@@ -2,5 +2,4 @@
 models/
 runtime/
 __pycache__/
-index/
 *.log
