@@ -9,5 +9,6 @@ if __name__ == "__main__":
     print("\n" + result["answer"])
     for p in result["passages"]:
         if p["cited"]:
-            print(f"\n[{p['number']}] PDF page {p['page']} (printed page {p['printed']})\n{p['text'][:400]}...")
+            source = "Table facts from PDF page" if p["is_card"] else "PDF page"
+            print(f"\n[{p['number']}] {source} {', '.join(map(str, p['pages']))}\n{p['text'][:400]}")
     print(f"\nAnswered in {result['seconds']} s, on this computer.")
