@@ -1,8 +1,10 @@
 """Runs the 25 questions and saves raw results.
 
-python eval/evaluate.py --search keyword          the "before" run
-python eval/evaluate.py --search hybrid           the "after" run
+python eval/evaluate.py --prompt cite_first       the "before" run
+python eval/evaluate.py --prompt quote_first      the "after" run (only the prompt changes)
+add --search hybrid to try the second search method
 add --cpu to measure a laptop without a graphics card
+add --practice to use the 7 practice questions instead of the 25 test questions
 """
 import argparse
 import json
@@ -26,16 +28,19 @@ def check(question, result):
 
 if __name__ == "__main__":
     options = argparse.ArgumentParser()
-    options.add_argument("--search", choices=["keyword", "meaning", "hybrid"], default="hybrid")
+    options.add_argument("--search", choices=["keyword", "meaning", "hybrid"], default="keyword")
+    options.add_argument("--prompt", choices=["cite_first", "quote_first"], default="quote_first")
+    options.add_argument("--practice", action="store_true")
     options.add_argument("--cpu", action="store_true")
     options.add_argument("--only", help="comma separated question ids")
     options = options.parse_args()
 
-    questions = json.loads((ROOT / "eval" / "questions.json").read_text(encoding="utf-8"))
+    source = "practice_questions.json" if options.practice else "questions.json"
+    questions = json.loads((ROOT / "eval" / source).read_text(encoding="utf-8"))
     if options.only:
         questions = [q for q in questions if q["id"] in options.only.split(",")]
     started = time.time()
-    assistant = Assistant(search=options.search, cpu_only=options.cpu)
+    assistant = Assistant(search=options.search, prompt=options.prompt, cpu_only=options.cpu)
     startup = time.time() - started
     assistant.ask("What is this document about?")  # warm up, not counted
 
@@ -43,21 +48,21 @@ if __name__ == "__main__":
     for q in questions:
         r = assistant.ask(q["question"])
         found = [p["page"] for p in r["passages"]]
-        row = {**q, "answer": r["answer"], "refused": r["refused"], "seconds": r["seconds"],
+        row = {**q, "answer": r["answer"], "quotes": r["quotes"], "refused": r["refused"], "seconds": r["seconds"],
                "pages_found": found, "pages_cited": [p["page"] for p in r["passages"] if p["cited"]],
                "right_page_found": bool(set(found) & set(q["pages"])) if q["pages"] else None,
                "auto_mark": check(q, r)}
         rows.append(row)
-        print(f"{q['id']} {'ok ' if row['auto_mark'] else 'BAD'} {r['seconds']:5.1f}s pages {found}  {r['answer'][:230]!r}", flush=True)
+        print(f"{q['id']} {'ok ' if row['auto_mark'] else 'BAD'} {r['seconds']:5.1f}s pages {found}  {r['answer'][:230]!r} quotes {[(q['number'], q['words'][:70], q['verified']) for q in r['quotes']]}", flush=True)
 
     device = "cpu" if options.cpu else "gpu"
-    summary = {"search": options.search, "device": device, "machine": platform.processor(),
+    summary = {"search": options.search, "prompt": options.prompt, "device": device, "machine": platform.processor(),
                "startup_seconds": round(startup, 1),
                "average_seconds": round(sum(r["seconds"] for r in rows) / len(rows), 2),
                "slowest_seconds": max(r["seconds"] for r in rows),
                "peak_ram_mb": round(assistant.memory_mb()),
                "auto_correct": sum(r["auto_mark"] for r in rows), "questions": len(rows)}
     print(json.dumps(summary, indent=1))
-    if not options.only:
-        target = ROOT / "eval" / f"results_{options.search}_{device}.json"
+    if not options.only and not options.practice:
+        target = ROOT / "eval" / f"results_{options.search}_{options.prompt}_{device}.json"
         target.write_text(json.dumps({"summary": summary, "rows": rows}, indent=1, ensure_ascii=False), encoding="utf-8")

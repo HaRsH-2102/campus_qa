@@ -74,7 +74,7 @@ class LocalModel:
 
 class ChatModel(LocalModel):
     def __init__(self, cpu_only=False):
-        super().__init__(CHAT_MODEL, ["-c", "8192", "-np", "1"], cpu_only)
+        super().__init__(CHAT_MODEL, ["-c", "4096", "-np", "1", "--cache-ram", "0"], cpu_only)
 
     def reply(self, system, user):
         result = self.post("/v1/chat/completions", {

@@ -1,0 +1,9 @@
+[
+ {"id":"P1","type":"easy","question":"What is the course code of Computer Networks?","expected":"PC306","must":[["PC306"]],"pages":[18,27,116]},
+ {"id":"P2","type":"easy","question":"Which grade does a student get for 48 marks?","expected":"CD/C","must":[["CD"]],"pages":[21]},
+ {"id":"P3","type":"easy","question":"For practical courses, how are marks split between internal assessment and the end semester exam?","expected":"60% internal, 40% end semester","must":[["60"],["40"]],"pages":[21]},
+ {"id":"P4","type":"hard","question":"How many credits do open electives and professional electives add up to?","expected":"33 (15 + 18)","must":[["33"]],"pages":[15,18,19]},
+ {"id":"P5","type":"hard","question":"A student gets 38% in the practical exam and 80% in internal assessment. Is that a pass?","expected":"No, 40% is needed in each","must":[["no","not pass","fail"],["40"]],"pages":[21]},
+ {"id":"P6","type":"not_in_doc","question":"How much is the hostel fee per year?","expected":"NOT IN DOCUMENT","must":[],"pages":[]},
+ {"id":"P7","type":"not_in_doc","question":"What is the passing score for the NPTEL certificate exam?","expected":"NOT IN DOCUMENT","must":[],"pages":[]}
+]

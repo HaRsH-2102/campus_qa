@@ -10,18 +10,53 @@ from .search import KeywordSearch, MeaningSearch, merge
 DOCUMENT = Path(__file__).resolve().parent.parent / "data" / "aicte_btech_ai_ds.pdf"
 NOT_FOUND = "This is not in the document."
 
-RULES = f"""You answer questions about one document, using only the numbered passages given to you.
+# "cite_first" is the first version, kept so the before/after test can be repeated.
+CITE_FIRST = f"""You answer questions about one document, using only the numbered passages given to you.
 - Put the number of the passage you used in square brackets after each fact, like [2].
 - Keep the answer to one to three short sentences.
 - If two passages disagree, say so and give both versions.
 - If the passages do not contain the answer, reply exactly: {NOT_FOUND}
 - Never use outside knowledge and never guess a number, name or date."""
 
+QUOTE_FIRST = f"""You answer questions about one document, using only the numbered passages given to you.
+Reply in exactly this form:
+Quote [passage number]: "the exact words or table row, copied from that passage, that settle the question"
+Answer: one to three short, complete sentences that answer the question.
+
+Rules:
+- Use a second Quote line if you need a second passage. If two passages disagree, quote both and say in the answer that the document is inconsistent.
+- For yes or no questions, start the answer with Yes or No.
+- For a range table, pick the row whose range contains the number asked about.
+- The quote must be about the exact thing in the question. A rule or number about something else is not an answer.
+- If the passages do not state the answer, reply only: {NOT_FOUND}
+- Never use outside knowledge and never guess a number, name or date."""
+
+PROMPTS = {"cite_first": CITE_FIRST, "quote_first": QUOTE_FIRST}
+REFUSAL = re.compile(r"\bnot (?:in|given in|stated in|specified in|mentioned in|found in|provided in) the "
+                     r"(?:document|passages?)", re.I)
+
+
+def plain(text):
+    """Lower case letters and digits only, so line breaks and punctuation do not matter."""
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def read_reply(reply, found):
+    """Splits a quote-first reply into the answer and its quotes, and checks every quote against the page."""
+    quotes = []
+    for number, words in re.findall(r"Quote\s*\[?(\d+)\]?\s*:\s*(.+)", reply):
+        number, words = int(number), words.strip().strip('"\u201c\u201d')
+        if 1 <= number <= len(found) and plain(words):
+            quotes.append({"number": number, "words": words,
+                           "verified": plain(words) in plain(found[number - 1].text)})
+    answer = reply.split("Answer:", 1)[1].strip() if "Answer:" in reply else reply.strip()
+    return answer, quotes
+
 
 class Assistant:
-    def __init__(self, search="hybrid", passages_shown=5, cpu_only=False):
+    def __init__(self, search="keyword", prompt="quote_first", passages_shown=5, cpu_only=False):
         self.passages = read_passages(DOCUMENT)
-        self.search, self.passages_shown = search, passages_shown
+        self.search, self.prompt, self.passages_shown = search, prompt, passages_shown
         texts = [p.text for p in self.passages]
         self.keyword = KeywordSearch(texts)
         self.embedder = None
@@ -43,11 +78,12 @@ class Assistant:
         started = time.perf_counter()
         found = self.find(question)
         listing = "\n\n".join(f"[{n}] (page {p.page})\n{p.text}" for n, p in enumerate(found, 1))
-        answer = self.chat.reply(RULES, f"Passages:\n{listing}\n\nQuestion: {question}")
-        refused = NOT_FOUND.lower().rstrip(".") in answer.lower()
-        cited = sorted({int(n) for n in re.findall(r"\[(\d+)\]", answer) if 1 <= int(n) <= len(found)})
+        reply = self.chat.reply(PROMPTS[self.prompt], f"Passages:\n{listing}\n\nQuestion: {question}")
+        answer, quotes = read_reply(reply, found)
+        cited = {q["number"] for q in quotes} | {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
+        refused = bool(REFUSAL.search(answer))
         return {
-            "question": question, "answer": answer, "refused": refused,
+            "question": question, "answer": answer, "refused": refused, "quotes": quotes, "raw": reply,
             "seconds": round(time.perf_counter() - started, 2),
             "passages": [{"number": n, "page": p.page, "printed": p.printed, "text": p.text,
                           "cited": n in cited} for n, p in enumerate(found, 1)],
