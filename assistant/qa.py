@@ -5,7 +5,7 @@ from pathlib import Path
 
 from .document import read_labelled_passages, read_pages, read_passages
 from .engine import ChatModel, EmbeddingModel
-from .facts import CardSearch, conflict, make_cards
+from .facts import conflict, load_cards, plain_question
 from .search import KeywordSearch, MeaningSearch, merge
 
 DOCUMENT = Path(__file__).resolve().parent.parent / "data" / "aicte_btech_ai_ds.pdf"
@@ -88,7 +88,7 @@ class Assistant:
         if improved:
             pages = read_pages(DOCUMENT)
             self.passages = read_labelled_passages(pages)
-            self.cards = CardSearch(make_cards({page: text for page, (_, text) in pages.items()}))
+            self.cards = load_cards({page: text for page, (_, text) in pages.items()})
         else:
             self.passages = read_passages(DOCUMENT)
         self.search, self.prompt, self.passages_shown = search, prompt, passages_shown
@@ -119,11 +119,18 @@ class Assistant:
         return reply.endswith("yes"), reply
 
     def ask(self, question):
-        started = time.perf_counter()
+        started, asked = time.perf_counter(), question
+        if self.improved:
+            question = plain_question(question)
         found = self.find(question)
         clash = [(card, conflict(card)) for card in self.cards.about if conflict(card)] if self.improved else []
         if clash and ASKS_IF_CONSISTENT.search(question):
-            return self.answer_from_tables(question, clash, found, started)
+            answer = "No, the document does not agree with itself. " + " ".join(
+                f"{card.label.removeprefix('Course ')}: {text}." for card, text in clash)
+            return self.answer_by_code(asked, answer, [card for card, _ in clash], found, started)
+        if self.improved and self.cards.answer:
+            answer, card = self.cards.answer
+            return self.answer_by_code(asked, answer + self.note(clash), [card], found, started)
 
         listing = "\n\n".join(f"[{n}] ({where(p)})\n{p.text}" for n, p in enumerate(found, 1))
         rules, shape = PROMPTS[self.prompt]
@@ -137,15 +144,18 @@ class Assistant:
             if not supported:
                 answer, refused, withdrawn = NOT_FOUND, True, True
             elif clash and re.search("credit|semester", question, re.I):
-                answer += " Note: the document does not agree with itself here (" + "; ".join(text for _, text in clash) + ")."
-        return self.result(question, answer, refused, quotes, found, cited, started,
+                answer += self.note(clash)
+        return self.result(asked, answer, refused, quotes, found, cited, started,
                            raw=reply, withdrawn=withdrawn, second_look=second_look)
 
-    def answer_from_tables(self, question, clash, found, started):
-        """Code has already compared the pages, and does it more reliably than the model, so the model is not asked."""
-        answer = "No, the document does not agree with itself. " + " ".join(
-            f"{card.label.removeprefix('Course ')}: {text}." for card, text in clash)
-        numbers = [found.index(card) + 1 for card, _ in clash]
+    @staticmethod
+    def note(clash):
+        differences = "; ".join(text for _, text in clash)
+        return f" Note: the document does not agree with itself here ({differences})." if clash else ""
+
+    def answer_by_code(self, question, answer, cards, found, started):
+        """The tables or the pass rule settle this question, and code compares numbers more reliably than the model."""
+        numbers = [found.index(card) + 1 for card in cards]
         quotes = [{"number": n, "words": found[n - 1].text.splitlines()[1], "verified": True} for n in numbers]
         return self.result(question, answer, False, quotes, found, set(numbers), started, by_code=True)
 
