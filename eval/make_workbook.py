@@ -7,7 +7,7 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as col
 
-from marks import IDS, MARKS, NOTES
+from marks import MARKS, NOTES, ROUND_2, ROUND_2_NOTES
 
 HERE = Path(__file__).parent
 WORDS = {"C": "Correct", "P": "Partly correct", "N": "No answer", "M": "Made up"}
@@ -15,7 +15,7 @@ TYPES = {"easy": "Easy", "hard": "Hard", "not_in_doc": "Not in document"}
 FILLS = {"Correct": "DDF1E3", "Partly correct": "FFF1C9", "No answer": "E8EAEE", "Made up": "F9D9D5"}
 BEFORE, AFTER, HYBRID, CPU = MARKS
 
-results = {name: json.loads((HERE / f"results_{name}.json").read_text(encoding="utf-8")) for name in MARKS}
+results = {name: json.loads((HERE / f"results_{name}.json").read_text(encoding="utf-8")) for name in [*MARKS, *ROUND_2]}
 questions = json.loads((HERE / "questions.json").read_text(encoding="utf-8"))
 rows = {name: {r["id"]: r for r in data["rows"]} for name, data in results.items()}
 
@@ -186,6 +186,68 @@ for n, text in enumerate(how, 32):
     top.row_dimensions[n].height = 29
 widths(top, [46, 17, 17, 21, 21, 36])
 landscape(top)
+
+# Sheet 2: round 2, after fixing the causes of the failures
+new = book.create_sheet("Improved version", 1)
+unseen = json.loads((HERE / "unseen_questions.json").read_text(encoding="utf-8"))
+put(new, "A1", "Round 2: fixing the causes, then testing on questions neither version had seen", bold=True, size=15, wrap=False)
+put(new, "A2", "First version = the After version on the Summary sheet. The 20 new questions were saved before the improved version was written, and it was tested on them once.", wrap=False)
+FIRST_Q, LAST_Q = 26, 26 + len(questions) - 1
+FIRST_U, LAST_U = LAST_Q + 1, LAST_Q + len(unseen)
+header(new, 4, ["", "", "Measure", "Original 25: first version", "Original 25: improved", "Unseen 20: first version",
+                "Unseen 20: improved", "All 45: first version", "All 45: improved", "All 45: improved, CPU only"])
+areas = {"D": ("F", "K", FIRST_Q, LAST_Q), "E": ("H", "L", FIRST_Q, LAST_Q), "F": ("F", "K", FIRST_U, LAST_U),
+         "G": ("H", "L", FIRST_U, LAST_U), "H": ("F", "K", FIRST_Q, LAST_U), "I": ("H", "L", FIRST_Q, LAST_U),
+         "J": ("N", "O", FIRST_Q, LAST_U)}
+memory = {"D": [AFTER], "E": ["improved_questions_gpu"], "F": ["first_unseen_questions_gpu"], "G": ["improved_unseen_questions_gpu"],
+          "H": [AFTER, "first_unseen_questions_gpu"], "I": ["improved_questions_gpu", "improved_unseen_questions_gpu"],
+          "J": ["improved_questions_cpu", "improved_unseen_questions_cpu"]}
+for n, (name, fmt, formula) in enumerate(
+        [("Fully correct", "0", '=COUNTIF({m},"Correct")'), ("Fully correct (share)", "0%", '=COUNTIF({m},"Correct")/COUNTA({m})'),
+         ("Partly correct", "0", '=COUNTIF({m},"Partly correct")'), ("Made something up", "0", '=COUNTIF({m},"Made up")'),
+         ("Made something up (share)", "0%", '=COUNTIF({m},"Made up")/COUNTA({m})'),
+         ("Average response time (seconds)", "0.0", "=AVERAGE({s})"), ("Slowest response (seconds)", "0.0", "=MAX({s})")], 5):
+    put(new, f"C{n}", name).border = line
+    for letter, (m, s, a, z) in areas.items():
+        put(new, f"{letter}{n}", formula.format(m=f"${m}${a}:${m}${z}", s=f"${s}${a}:${s}${z}"), fmt=fmt, across="right",
+            bold=letter in "EGI").border = line
+put(new, "C12", "Peak memory, RAM (GB)").border = line
+for letter, names in memory.items():
+    put(new, f"{letter}12", max(results[x]["summary"]["peak_ram_mb"] for x in names) / 1000, color="0000FF", fmt="0.0", across="right").border = line
+
+put(new, "A14", "What was added", bold=True, size=12, wrap=False)
+for n, text in enumerate([
+    "1. Fact cards. Ordinary code reads the credit, semester and grade tables, compares pages, and notes conflicts. The model gets these facts as clear sentences.",
+    "2. Labels. Every passage now says which course and semester it belongs to.",
+    "3. Second look. The model must say what the question asks for and what the quoted line is about. If they differ, the answer is held back.",
+    '="Code alone, without the model, answered "&COUNTIF($I$%d:$I$%d,"Code")&" of the 45 questions: the ones asking if the document agrees with itself."' % (FIRST_Q, LAST_U)], 15):
+    put(new, f"A{n}", text, wrap=False)
+put(new, "A20", "What is still wrong", bold=True, size=12, wrap=False)
+put(new, "A21", "H02, H03 and H04 were right or partly right before and are now wrong. The model still slips when it must compare two percentages or keep two similar lists apart.", wrap=False)
+put(new, "A22", "The unseen questions are the fairer test, because the fixes came from failures in the original 25. They have the same style and author though, so expect a lower score on real student questions.", wrap=False)
+
+header(new, FIRST_Q - 1, ["ID", "Type", "Question", "Correct answer", "First version answer", "Mark first", "Improved answer", "Mark improved",
+                          "Answered by", "What changed", "Seconds first", "Seconds improved", "Answer on CPU only", "Mark CPU", "Seconds CPU"])
+sets = [(questions, AFTER, "improved_questions_gpu", "improved_questions_cpu"),
+        (unseen, "first_unseen_questions_gpu", "improved_unseen_questions_gpu", "improved_unseen_questions_cpu")]
+every_mark = {**MARKS, **ROUND_2}
+n = FIRST_Q
+for asked, first, better, cpu in sets:
+    for q in asked:
+        f, b, c = (rows[name][q["id"]] for name in (first, better, cpu))
+        by = "Code" if b["by_code"] else "Held back by second look" if b["withdrawn"] else "Model"
+        values = [q["id"], TYPES[q["type"]], q["question"], q["expected"].replace("NOT IN DOCUMENT", "Not in the document"),
+                  f["answer"], WORDS[every_mark[first][q["id"]]], b["answer"], WORDS[every_mark[better][q["id"]]], by,
+                  ROUND_2_NOTES.get(q["id"]), f["seconds"], b["seconds"], c["answer"], WORDS[every_mark[cpu][q["id"]]], c["seconds"]]
+        for i, value in enumerate(values, 1):
+            number = i in (11, 12, 15)
+            put(new, f"{col(i)}{n}", value, fmt="0.0" if number else None, across="right" if number else "left").border = line
+        n += 1
+widths(new, [6, 11, 36, 30, 36, 13, 38, 13, 13, 38, 9, 10, 36, 13, 9])
+for letter in "FHN":
+    colour_marks(new, f"{letter}{FIRST_Q}:{letter}{LAST_U}")
+landscape(new)
+put(top, "A4", "=\"Round 2 (next sheet) fixed most failures. On 20 unseen questions: \"&'Improved version'!F5&\" correct before the fixes, \"&'Improved version'!G5&\" after.\"", bold=True, color="1F3A68", wrap=False)
 
 book.save(HERE / "evaluation_sheet.xlsx")
 print("Saved", HERE / "evaluation_sheet.xlsx")

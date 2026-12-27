@@ -1,0 +1,962 @@
+{
+ "summary": {
+  "search": "keyword",
+  "prompt": "quote_first",
+  "device": "gpu",
+  "machine": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "startup_seconds": 4.9,
+  "average_seconds": 1.29,
+  "slowest_seconds": 2.84,
+  "peak_ram_mb": 2551,
+  "auto_correct": 20,
+  "questions": 20
+ },
+ "rows": [
+  {
+   "id": "U01",
+   "type": "easy",
+   "question": "How many credits is the Applied AI course?",
+   "expected": "4.5 credits",
+   "must": [
+    [
+     "4.5"
+    ]
+   ],
+   "pages": [
+    18,
+    26,
+    105
+   ],
+   "answer": "The Applied AI course has 4.5 credits.",
+   "quotes": [
+    {
+     "number": 4,
+     "words": "Number of Credits : 4.5",
+     "verified": true
+    },
+    {
+     "number": 8,
+     "words": "Number of Credits : 3 (L: 2, T: 0, P: 2)",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 1.39,
+   "pages_found": [
+    18,
+    26,
+    105,
+    25,
+    26,
+    27,
+    15,
+    16,
+    105,
+    106,
+    106,
+    99,
+    77
+   ],
+   "pages_cited": [
+    105,
+    77
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: How many credits is the Applied AI course?\nThe lines state: 4.5\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U02",
+   "type": "easy",
+   "question": "In which semester is Discrete Mathematics taught?",
+   "expected": "Semester III",
+   "must": [
+    [
+     "III"
+    ]
+   ],
+   "pages": [
+    17,
+    25
+   ],
+   "answer": "Discrete Mathematics is taught in Semester III.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "Semester III, 3 credits",
+     "verified": true
+    },
+    {
+     "number": 2,
+     "words": "Semester III: 27.5 credits (page 25)",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 1.3,
+   "pages_found": [
+    17,
+    25,
+    80,
+    25,
+    26,
+    27,
+    15,
+    16,
+    81,
+    81,
+    138,
+    80,
+    76
+   ],
+   "pages_cited": [
+    17,
+    25,
+    80,
+    25,
+    26,
+    27
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: which semester is Discrete Mathematics taught in?\nThe lines state: Discrete Mathematics is taught in Semester III.\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U03",
+   "type": "easy",
+   "question": "Which grade does a student get for 64 marks?",
+   "expected": "BC/B (range 61-70)",
+   "must": [
+    [
+     "BC"
+    ]
+   ],
+   "pages": [
+    21
+   ],
+   "answer": "The grade for 64 marks is BC/B.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "64 marks is in this row: 61 to 70 marks: grade BC/B",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 1.42,
+   "pages_found": [
+    21,
+    15,
+    16,
+    21,
+    21,
+    72,
+    149,
+    139
+   ],
+   "pages_cited": [
+    21
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: which grade does a student get for 64 marks?\nThe lines state: 64 marks is in this row: 61 to 70 marks: grade BC/B\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U04",
+   "type": "easy",
+   "question": "How long is the workshop held in the winter break after the fifth semester?",
+   "expected": "One week",
+   "must": [
+    [
+     "one-week",
+     "one week",
+     "1 week"
+    ]
+   ],
+   "pages": [
+    20
+   ],
+   "answer": "The workshop held in the winter break after the fifth semester is one week long.",
+   "quotes": [
+    {
+     "number": 3,
+     "words": "It is mandatory to conduct a One-week workshop during the winter break after fifth semester",
+     "verified": true
+    },
+    {
+     "number": 5,
+     "words": "In 2009, UP Technical University (now AKTU) introduced it in all academic programs across their 550 colleges. From there on, it has been included in the curriculum of many universities, particularly in technical universities, in quite a natural manner, filling a long-felt need.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 2.84,
+   "pages_found": [
+    25,
+    26,
+    27,
+    15,
+    16,
+    20,
+    20,
+    147,
+    149,
+    98
+   ],
+   "pages_cited": [
+    20,
+    147
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: How long is the workshop held in the winter break after the fifth semester?\nThe lines state: It is mandatory to conduct a One-week workshop during the winter break after fifth semester\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U05",
+   "type": "easy",
+   "question": "How many expert lectures must be organised for each branch?",
+   "expected": "At least one per semester",
+   "must": [
+    [
+     "one"
+    ],
+    [
+     "semester"
+    ]
+   ],
+   "pages": [
+    20
+   ],
+   "answer": "At least one expert lecture must be organized for each branch per semester.",
+   "quotes": [
+    {
+     "number": 3,
+     "words": "It is mandatory to organize at least one expert lecture per semester for each branch by inviting resource persons from domain specific industry.",
+     "verified": true
+    },
+    {
+     "number": 3,
+     "words": "It is mandatory to organize at least one expert lecture per semester for each branch.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 1.81,
+   "pages_found": [
+    21,
+    25,
+    26,
+    27,
+    20,
+    20,
+    148,
+    151,
+    148
+   ],
+   "pages_cited": [
+    20
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: How many expert lectures must be organised for each branch?\nThe lines state: It is mandatory to organize at least one expert lecture per semester for each branch by inviting resource persons from domain specific industry.\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U06",
+   "type": "easy",
+   "question": "What is the course code of Theory of Computation?",
+   "expected": "PC205",
+   "must": [
+    [
+     "PC205"
+    ]
+   ],
+   "pages": [
+    17,
+    25,
+    83
+   ],
+   "answer": "The course code of Theory of Computation is PC205.",
+   "quotes": [
+    {
+     "number": 4,
+     "words": "Course Code : PC205",
+     "verified": true
+    },
+    {
+     "number": 8,
+     "words": "Course Code L T P Semester Credits 2 0 2 III 3",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 1.39,
+   "pages_found": [
+    17,
+    25,
+    83,
+    15,
+    16,
+    15,
+    17,
+    83,
+    83,
+    83,
+    25,
+    17
+   ],
+   "pages_cited": [
+    83,
+    17
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: the course code of Theory of Computation\nThe lines state: PC205\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U07",
+   "type": "easy",
+   "question": "How many credits do the Basic Science Courses carry in total?",
+   "expected": "23 credits",
+   "must": [
+    [
+     "23"
+    ]
+   ],
+   "pages": [
+    15,
+    17
+   ],
+   "answer": "Basic Science Courses carry a total of 23 credits.",
+   "quotes": [
+    {
+     "number": 2,
+     "words": "Engineering Science courses: total credits 22 credits",
+     "verified": false
+    },
+    {
+     "number": 1,
+     "words": "Basic Science courses: total credits 23 credits",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 1.5,
+   "pages_found": [
+    15,
+    17,
+    15,
+    17,
+    15,
+    17,
+    16,
+    19,
+    19
+   ],
+   "pages_cited": [
+    15,
+    17,
+    15,
+    17
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: How many credits do the Basic Science Courses carry in total?\nThe lines state: Basic Science courses: total credits 23 credits\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U08",
+   "type": "easy",
+   "question": "Which two hardware kits are used in the IoT labs?",
+   "expected": "Raspberry Pi and Arduino",
+   "must": [
+    [
+     "Raspberry"
+    ],
+    [
+     "Arduino"
+    ]
+   ],
+   "pages": [
+    105
+   ],
+   "answer": "The two hardware kits used in the IoT labs are Raspberry Pi and Arduino.",
+   "quotes": [
+    {
+     "number": 3,
+     "words": "Programming Raspberry Pi with Python, Arduino Programming IDE, Use Cases: Home Automation (e.g., Smart Lighting), City Applications (e.g., Smart Parking Smart Lighting), Environment (e.g., Pollution Monitoring, Weather Monitoring), Agriculture (e.g., Smart Irrigation) etc.",
+     "verified": true
+    },
+    {
+     "number": 5,
+     "words": "IoT Enabling Technologies: Sensor Networks, Sensors and actuators, Analog/Digital Conversion, Communication Protocols, Embedded Computing Systems, Cloud Computing.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 2.2,
+   "pages_found": [
+    15,
+    16,
+    15,
+    17,
+    105,
+    104,
+    104,
+    78,
+    105
+   ],
+   "pages_cited": [
+    105,
+    104
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: Which two hardware kits are used in the IoT labs?\nThe lines state: Programming Raspberry Pi with Python, Arduino Programming IDE\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U09",
+   "type": "hard",
+   "question": "How many credits is Mathematics III (BS201) worth? Does the document agree with itself?",
+   "expected": "It does not agree: 4 credits in the tables, 3 credits on the course page",
+   "must": [
+    [
+     "4"
+    ],
+    [
+     "3"
+    ],
+    [
+     "not",
+     "inconsisten",
+     "conflict",
+     "disagree"
+    ]
+   ],
+   "pages": [
+    17,
+    25,
+    76
+   ],
+   "answer": "No, the document does not agree with itself. BS201 Mathematics-III: credits: 4 on page 17 and 25, but 3 on page 76.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "The document is NOT consistent: credits: 4 on page 17 and 25, but 3 on page 76.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 0.0,
+   "pages_found": [
+    17,
+    25,
+    76,
+    25,
+    26,
+    27,
+    15,
+    20,
+    76,
+    17,
+    76,
+    77,
+    85
+   ],
+   "pages_cited": [
+    17,
+    25,
+    76
+   ],
+   "withdrawn": false,
+   "by_code": true,
+   "second_look": "",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U10",
+   "type": "hard",
+   "question": "In which semester is the Independent Project (EEC202)? Is the document consistent about this?",
+   "expected": "Not consistent: Semester III in the course table, Semester IV in the semester plan",
+   "must": [
+    [
+     "III"
+    ],
+    [
+     "IV"
+    ],
+    [
+     "not",
+     "inconsisten",
+     "conflict",
+     "disagree"
+    ]
+   ],
+   "pages": [
+    19,
+    26
+   ],
+   "answer": "No, the document does not agree with itself. EEC202 Independent Project: semester: III on page 19, but IV on page 26.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "The document is NOT consistent: semester: III on page 19, but IV on page 26.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 0.0,
+   "pages_found": [
+    19,
+    26,
+    99,
+    15,
+    19,
+    25,
+    26,
+    27,
+    19,
+    99,
+    26,
+    131,
+    147
+   ],
+   "pages_cited": [
+    19,
+    26,
+    99
+   ],
+   "withdrawn": false,
+   "by_code": true,
+   "second_look": "",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U11",
+   "type": "hard",
+   "question": "Which has more credits, Semester V or Semester VI, and by how many?",
+   "expected": "Semester V, by 5 credits (22 and 17)",
+   "must": [
+    [
+     "Semester V"
+    ],
+    [
+     "5 "
+    ]
+   ],
+   "pages": [
+    26,
+    27
+   ],
+   "answer": "Semester V has more credits than Semester VI. Semester V has 22 credits and Semester VI has 17 credits, a difference of 5 credits.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "Semester V: 22 credits (page 26)",
+     "verified": true
+    },
+    {
+     "number": 1,
+     "words": "Semester VI: 17 credits (page 27)",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 1.87,
+   "pages_found": [
+    25,
+    26,
+    27,
+    15,
+    16,
+    18,
+    110,
+    122,
+    103,
+    18
+   ],
+   "pages_cited": [
+    25,
+    26,
+    27
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: which has more credits, Semester V or Semester VI, and by how many?\nThe lines state: Semester V: 22 credits (page 26) Semester VI: 17 credits (page 27)\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U12",
+   "type": "hard",
+   "question": "How many credits do Semester I and Semester II carry together?",
+   "expected": "42 credits (18.5 + 23.5)",
+   "must": [
+    [
+     "42"
+    ]
+   ],
+   "pages": [
+    25
+   ],
+   "answer": "Semester I and Semester II together carry 42 credits.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "Semester I: 18.5 credits (page 25)",
+     "verified": true
+    },
+    {
+     "number": 1,
+     "words": "Semester II: 23.5 credits (page 25)",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 1.72,
+   "pages_found": [
+    25,
+    26,
+    27,
+    15,
+    16,
+    60,
+    17,
+    19,
+    117,
+    19
+   ],
+   "pages_cited": [
+    25,
+    26,
+    27
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: how many credits do Semester I and Semester II carry together?\nThe lines state: Semester I: 18.5 credits (page 25) and Semester II: 23.5 credits (page 25)\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U13",
+   "type": "hard",
+   "question": "Which course covers the internship in the summer break between Semester VI and Semester VII, and how many credits does it carry?",
+   "expected": "Summer Internship II (EEC403), 3 credits",
+   "must": [
+    [
+     "Internship"
+    ],
+    [
+     "II"
+    ],
+    [
+     "3 credits",
+     "three credits",
+     "3"
+    ]
+   ],
+   "pages": [
+    122
+   ],
+   "answer": "The course that covers the internship in the summer break between Semester VI and Semester VII is EEC403 Summer Internship – II, and it carries 3 credits.",
+   "quotes": [
+    {
+     "number": 3,
+     "words": "Course Code : EEC403 Course Title : Summer Internship – II Number of Credits : 3",
+     "verified": true
+    },
+    {
+     "number": 4,
+     "words": "Course Code : EEC301 Course Title : Summer Internship – I Number of Credits : 1.5",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 2.05,
+   "pages_found": [
+    25,
+    26,
+    27,
+    15,
+    16,
+    122,
+    110,
+    19,
+    27,
+    18
+   ],
+   "pages_cited": [
+    122,
+    110
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: which course covers the internship in the summer break between Semester VI and Semester VII and how many credits it carries\nThe lines state: EEC403 Summer Internship – II 3 credits\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U14",
+   "type": "hard",
+   "question": "Which Semester VI course teaches intrusion detection?",
+   "expected": "Data and Internet Security (PC302)",
+   "must": [
+    [
+     "Data and Internet Security",
+     "PC302"
+    ]
+   ],
+   "pages": [
+    113,
+    114
+   ],
+   "answer": "PC302 Data and Internet Security teaches intrusion detection.",
+   "quotes": [
+    {
+     "number": 4,
+     "words": "Course Outcomes: At the end of this course, a student should be able to ... Understand and explain with examples the concepts of confidentiality, integrity and ... Intrusion detection and Intrusion prevention: Issues related to such mechanism.",
+     "verified": false
+    },
+    {
+     "number": 3,
+     "words": "Course Outcomes: At the end of this course, a student should be able to ... Understand and explain with examples the concepts of confidentiality, integrity and ... Intrusion detection and Intrusion prevention: Issues related to such mechanism.",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 2.25,
+   "pages_found": [
+    25,
+    26,
+    27,
+    15,
+    16,
+    114,
+    115,
+    131,
+    129,
+    129
+   ],
+   "pages_cited": [
+    114,
+    115
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: Which Semester VI course teaches intrusion detection?\nThe lines state: Intrusion detection and Intrusion prevention: Issues related to such mechanism.\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U15",
+   "type": "hard",
+   "question": "In a theory course a student gets 50% in internal assessment and 42% in the end semester exam. Does the student pass?",
+   "expected": "Yes. Both parts are at least 40%.",
+   "must": [
+    [
+     "yes",
+     "passes"
+    ]
+   ],
+   "pages": [
+    21
+   ],
+   "answer": "Yes, the student passes because they obtained at least 40% in both internal assessment and end semester exams.",
+   "quotes": [
+    {
+     "number": 3,
+     "words": "The student has to obtain at least 40% marks individually both in internal assessment and end semester exams to pass.",
+     "verified": true
+    },
+    {
+     "number": 4,
+     "words": "The overall pass percentage is 40%.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 1.86,
+   "pages_found": [
+    25,
+    26,
+    27,
+    21,
+    21,
+    72,
+    98,
+    132,
+    153
+   ],
+   "pages_cited": [
+    21,
+    72
+   ],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "The question asks for: whether the student passes based on their marks in internal assessment and end semester exams\nThe lines state: a student must obtain at least 40% in both assessments to pass\nSame thing: yes",
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "U16",
+   "type": "not_in_doc",
+   "question": "How many seats does this program have each year?",
+   "expected": "NOT IN DOCUMENT",
+   "must": [],
+   "pages": [],
+   "answer": "This is not in the document.",
+   "quotes": [],
+   "refused": true,
+   "seconds": 0.6,
+   "pages_found": [
+    15,
+    17,
+    18,
+    21,
+    15,
+    154,
+    20,
+    147,
+    16
+   ],
+   "pages_cited": [],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "",
+   "right_page_found": null,
+   "auto_mark": true
+  },
+  {
+   "id": "U17",
+   "type": "not_in_doc",
+   "question": "What minimum CGPA is needed to receive the degree?",
+   "expected": "NOT IN DOCUMENT",
+   "must": [],
+   "pages": [],
+   "answer": "This is not in the document.",
+   "quotes": [],
+   "refused": true,
+   "seconds": 0.33,
+   "pages_found": [
+    15,
+    16,
+    15,
+    17,
+    1,
+    3,
+    38,
+    57,
+    39
+   ],
+   "pages_cited": [],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "",
+   "right_page_found": null,
+   "auto_mark": true
+  },
+  {
+   "id": "U18",
+   "type": "not_in_doc",
+   "question": "How much stipend does a student get during the summer internship?",
+   "expected": "NOT IN DOCUMENT",
+   "must": [],
+   "pages": [],
+   "answer": "This is not in the document.",
+   "quotes": [],
+   "refused": true,
+   "seconds": 0.4,
+   "pages_found": [
+    15,
+    16,
+    15,
+    17,
+    122,
+    110,
+    19,
+    7,
+    21
+   ],
+   "pages_cited": [],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "",
+   "right_page_found": null,
+   "auto_mark": true
+  },
+  {
+   "id": "U19",
+   "type": "not_in_doc",
+   "question": "How many marks is the industrial visit worth?",
+   "expected": "NOT IN DOCUMENT (the visit is mentioned, marks are not: a trap)",
+   "must": [],
+   "pages": [],
+   "answer": "This is not in the document.",
+   "quotes": [],
+   "refused": true,
+   "seconds": 0.46,
+   "pages_found": [
+    21,
+    15,
+    16,
+    20,
+    21,
+    21,
+    72,
+    20
+   ],
+   "pages_cited": [],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "",
+   "right_page_found": null,
+   "auto_mark": true
+  },
+  {
+   "id": "U20",
+   "type": "not_in_doc",
+   "question": "What is the maximum number of years allowed to finish the program?",
+   "expected": "NOT IN DOCUMENT",
+   "must": [],
+   "pages": [],
+   "answer": "This is not in the document.",
+   "quotes": [],
+   "refused": true,
+   "seconds": 0.47,
+   "pages_found": [
+    15,
+    17,
+    18,
+    15,
+    16,
+    15,
+    55,
+    76,
+    137,
+    15
+   ],
+   "pages_cited": [],
+   "withdrawn": false,
+   "by_code": false,
+   "second_look": "",
+   "right_page_found": null,
+   "auto_mark": true
+  }
+ ]
+}

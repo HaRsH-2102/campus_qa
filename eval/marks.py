@@ -30,3 +30,31 @@ NOTES = {
     "H10": "Before: gave only page references, no answer.",
     "N04": "Took the 40% pass mark and called it an attendance rule. The document gives no attendance percentage. Before: refused correctly.",
 }
+
+# Round 2: the improved version, on the same 25 questions and on 20 new ones that neither version had seen.
+UNSEEN_IDS = [f"U{n:02}" for n in range(1, 21)]
+ROUND_2 = {
+    "improved_questions_gpu": dict(zip(IDS, "CCCCCCCCCC" "CMMMCCCCCP" "CCCCC")),
+    "first_unseen_questions_gpu": dict(zip(UNSEEN_IDS, "CCMCCCCCMMMMCCP" "CCCCC")),
+    "improved_unseen_questions_gpu": dict(zip(UNSEEN_IDS, "CCCCCCCCCCCCCCC" "CCCCC")),
+    "improved_questions_cpu": dict(zip(IDS, "CCCCCCCMCC" "NMMCCCCCCP" "CCCCC")),
+    "improved_unseen_questions_cpu": dict(zip(UNSEEN_IDS, "C" * 20)),
+}
+ROUND_2_NOTES = {
+    "E05": "Fixed. Code finds the row for 75 marks.",
+    "H02": "Worse. It quoted the right rule, then said 35% is at least 40%. Worded slightly differently, it answers correctly.",
+    "H03": "Worse. It mixed in the choices of Professional Elective IV, which are on the same page.",
+    "H04": "Worse. It gave the length this time, but said both internships have 1.5 credits. The second has 3.",
+    "H05": "Fixed. Code compares the pages.",
+    "H06": "Fixed. Code compares the pages.",
+    "H07": "Fixed. Code reads the totals from the tables.",
+    "H09": "Fixed. Each passage now says which course and semester it belongs to.",
+    "H10": "It names Speech Processing, but says all of Professional Elective III is about it. That slot has three choices.",
+    "N04": "Fixed. The second look saw that the quoted line is about marks, not attendance, and held the answer back.",
+    "U03": "First version read the wrong row of the grade table.",
+    "U09": "First version saw only one page and said the document is consistent.",
+    "U10": "First version said the document is consistent.",
+    "U11": "First version compared single courses instead of semester totals. The automatic check wrongly passed it.",
+    "U12": "First version added numbers from the wrong table.",
+    "U15": "First version reached the right result with a wrong reason (it said 50% was the final exam mark).",
+}
