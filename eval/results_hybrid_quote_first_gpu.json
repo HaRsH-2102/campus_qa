@@ -1,0 +1,1083 @@
+{
+ "summary": {
+  "search": "hybrid",
+  "prompt": "quote_first",
+  "device": "gpu",
+  "machine": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "startup_seconds": 20.4,
+  "average_seconds": 4.14,
+  "slowest_seconds": 10.96,
+  "peak_ram_mb": 2727,
+  "auto_correct": 17,
+  "questions": 25
+ },
+ "rows": [
+  {
+   "id": "E01",
+   "type": "easy",
+   "question": "How many total credits does the four-year B.Tech in AI and Data Science have?",
+   "expected": "163 credits",
+   "must": [
+    [
+     "163"
+    ]
+   ],
+   "pages": [
+    5,
+    15
+   ],
+   "answer": "The four-year B.Tech in AI and Data Science has 163 total credits.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "The total number of credits proposed for the four-year B. Tech/B.E. in Computer Science and Engineering (Artificial Intelligence and Data Science (AIDS)) is kept as 163.",
+     "verified": true
+    },
+    {
+     "number": 2,
+     "words": "A. Definition of Credit: In the light of the fact that a typical Model Four-year Under Graduate degree program in Engineering has about 163 credits, the total number of credits proposed for the four-year B. Tech/B.E. in Computer Science and Engineering (Artificial Intelligence and Data Science (AIDS)) is kept as 163.",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 5.5,
+   "pages_found": [
+    15,
+    1,
+    3,
+    134,
+    26
+   ],
+   "pages_cited": [
+    15,
+    1
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "E02",
+   "type": "easy",
+   "question": "How long is the mandatory student induction program?",
+   "expected": "Three weeks, at the start of the first year",
+   "must": [
+    [
+     "three",
+     "3"
+    ],
+    [
+     "week"
+    ]
+   ],
+   "pages": [
+    5,
+    20,
+    25,
+    147,
+    148
+   ],
+   "answer": "The mandatory student induction program is three weeks long.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "Induction program (mandatory) Three-week duration",
+     "verified": true
+    },
+    {
+     "number": 2,
+     "words": "In its 49th meeting, held on 14th March 2017, AICTE approved a package of measures for further improving the quality of technical education in the country. This 3-week mandatory Student Induction Program (SIP) based on Universal Human Values (UHV) is one of these key measures.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 4.59,
+   "pages_found": [
+    20,
+    147,
+    5,
+    7,
+    154
+   ],
+   "pages_cited": [
+    20,
+    147
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "E03",
+   "type": "easy",
+   "question": "What is the course code of Machine Learning?",
+   "expected": "PC208",
+   "must": [
+    [
+     "PC208"
+    ]
+   ],
+   "pages": [
+    18,
+    26,
+    95
+   ],
+   "answer": "The course code of Machine Learning is PC208.",
+   "quotes": [
+    {
+     "number": 4,
+     "words": "Course Code : PC208",
+     "verified": true
+    },
+    {
+     "number": 5,
+     "words": "Course Code : XXNNN",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 2.13,
+   "pages_found": [
+    137,
+    141,
+    139,
+    95,
+    138
+   ],
+   "pages_cited": [
+    95,
+    138
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "E04",
+   "type": "easy",
+   "question": "For theory courses, what is the weightage of internal assessment and of the end semester exam?",
+   "expected": "40% internal assessment, 60% end semester exam",
+   "must": [
+    [
+     "40"
+    ],
+    [
+     "60"
+    ]
+   ],
+   "pages": [
+    21
+   ],
+   "answer": "For theory courses, the weightage of internal assessment is 40% and the end semester exam is 60%.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "The weightage of Internal assessment is 40% and for End Semester Exam is 60%",
+     "verified": true
+    },
+    {
+     "number": 1,
+     "words": "The weightage of Internal assessment is 60% and for End Semester Exam is 40%",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 3.71,
+   "pages_found": [
+    21,
+    72,
+    11,
+    98,
+    20
+   ],
+   "pages_cited": [
+    21
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "E05",
+   "type": "easy",
+   "question": "Which grade does a student get for 75 marks?",
+   "expected": "BB/B+ (range 71-80)",
+   "must": [
+    [
+     "BB",
+     "B+"
+    ]
+   ],
+   "pages": [
+    21
+   ],
+   "answer": "A student who scores 75 marks would receive a grade of A+ (AA/A+).",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "The student has to obtain at least 40% marks individually both in internal assessment and end semester exams to pass.",
+     "verified": true
+    },
+    {
+     "number": 2,
+     "words": "< 40 FF/F (Fail due to the obtained marks being less than the cutoff)",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 5.52,
+   "pages_found": [
+    21,
+    21,
+    72,
+    98,
+    149
+   ],
+   "pages_cited": [
+    21,
+    21
+   ],
+   "right_page_found": true,
+   "auto_mark": false
+  },
+  {
+   "id": "E06",
+   "type": "easy",
+   "question": "In which semester is the Operating Systems course taught?",
+   "expected": "Semester VI",
+   "must": [
+    [
+     "VI",
+     "sixth",
+     "semester 6"
+    ]
+   ],
+   "pages": [
+    18,
+    27,
+    113,
+    114
+   ],
+   "answer": "The Operating Systems course is taught in Semester VI.",
+   "quotes": [
+    {
+     "number": 4,
+     "words": "• To learn different synchronization techniques and build concurrent process executions.",
+     "verified": true
+    },
+    {
+     "number": 3,
+     "words": "2 PC304 Operating Systems 5 3 0 2 4",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 3.07,
+   "pages_found": [
+    115,
+    114,
+    27,
+    115,
+    18
+   ],
+   "pages_cited": [
+    27,
+    115
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "E07",
+   "type": "easy",
+   "question": "Who was the Chairman of AICTE when this curriculum was published?",
+   "expected": "Prof. Anil D. Sahasrabudhe",
+   "must": [
+    [
+     "Sahasrabudhe"
+    ]
+   ],
+   "pages": [
+    5,
+    7
+   ],
+   "answer": "Prof. Anil D. Sahasrabudhe was the Chairman of AICTE when this curriculum was published.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "We are sure that this Model Curriculum will help to enhance not just the employability skills but will also enable youngsters to become job creators. We strongly urge the institutions / universities / boards of technical education in India to adopt this Model Curriculum at the earliest. This is a suggestive curriculum and the concerned university / institution / board should build on and exercise flexibility in readjustment of courses within the overall 163 credits.",
+     "verified": true
+    },
+    {
+     "number": 3,
+     "words": "I gratefully acknowledge the time and efforts of the members of the working group namely Prof. Rajat Moona of IIT Bihali; Prof. Uday B. Desai of IIT Hyderabad. Special thanks to Prof. Anil D. Sahasrabudhe, Chairman; Prof. M.P. Poonia, Vice-Chairman; and Prof. Rajive Kumar, Member Secretary, AICTE who all have been instrumental and encouraging throughout the process of development of this model curriculum.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 8.07,
+   "pages_found": [
+    5,
+    7,
+    7,
+    3,
+    1
+   ],
+   "pages_cited": [
+    5,
+    7
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "E08",
+   "type": "easy",
+   "question": "How many hours of practical work per week are equal to one credit?",
+   "expected": "2 hours",
+   "must": [
+    [
+     "2 hour",
+     "two hour",
+     "2 hr",
+     "2 Hours"
+    ]
+   ],
+   "pages": [
+    15
+   ],
+   "answer": "Two hours of practical work per week are equal to one credit.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "2 Hours Practical (P) per week 1 Credit",
+     "verified": true
+    },
+    {
+     "number": 2,
+     "words": "ass (at least one set of problems, usually one or two programming problems, per week). Normally, there is no defined lab hours for the practice problems.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 3.41,
+   "pages_found": [
+    15,
+    79,
+    20,
+    152,
+    20
+   ],
+   "pages_cited": [
+    15,
+    79
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "E09",
+   "type": "easy",
+   "question": "How often must an industrial visit be arranged for students?",
+   "expected": "One industrial visit every semester, for each branch",
+   "must": [
+    [
+     "every semester",
+     "each semester",
+     "per semester",
+     "once a semester"
+    ]
+   ],
+   "pages": [
+    20
+   ],
+   "answer": "One industrial visit must be arranged every semester for the students of each branch.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "It is mandatory to arrange one industrial visit every semester for the students of each branch.",
+     "verified": true
+    },
+    {
+     "number": 2,
+     "words": "It is mandatory to arrange one industrial visit every semester for the students of each branch.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 3.7,
+   "pages_found": [
+    20,
+    20,
+    152,
+    148,
+    151
+   ],
+   "pages_cited": [
+    20,
+    20
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "E10",
+   "type": "easy",
+   "question": "Who were the members of the committee that prepared this model curriculum?",
+   "expected": "Prof. Rajat Moona (IIT Bhilai) and Prof. Uday B. Desai (IIT Hyderabad)",
+   "must": [
+    [
+     "Moona"
+    ],
+    [
+     "Desai"
+    ]
+   ],
+   "pages": [
+    5,
+    7,
+    9
+   ],
+   "answer": "The members of the committee that prepared this model curriculum were Prof. Rajat Moona from IIT Bhilai and Prof. Uday B. Desai from IIT Hyderabad.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "Prof. Rajat Moona Director, IIT Bhilai",
+     "verified": true
+    },
+    {
+     "number": 1,
+     "words": "Prof. Uday B. Desai Director, IIT Hyderabad",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 3.68,
+   "pages_found": [
+    9,
+    7,
+    5,
+    7,
+    1
+   ],
+   "pages_cited": [
+    9
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "H01",
+   "type": "hard",
+   "question": "Which category of courses carries the most credits, and roughly what share of the total is it?",
+   "expected": "Program Core Courses: 54 of 163 credits, about 33%",
+   "must": [
+    [
+     "core"
+    ],
+    [
+     "54"
+    ],
+    [
+     "33",
+     "one third",
+     "one-third",
+     "a third"
+    ]
+   ],
+   "pages": [
+    15
+   ],
+   "answer": "The Program Core Courses carry the most credits, with 55 credits out of the total 163 credits. This represents approximately 33.8% of the total credits.",
+   "quotes": [
+    {
+     "number": 4,
+     "words": "S. No. Course Code Course Title L T P Semester Credits 1 BS101 Physics-I 3 1 3 I 5.5 2 BS103 Mathematics-I 3 1 0 I 4 3 BS102 Chemistry-I 3 1 3 II 5.5 4 BS104 Mathematics-II 3 1 0 II 4 5 BS201 Mathematics-III 3 1 0 III 4 Total Credits 23",
+     "verified": true
+    },
+    {
+     "number": 5,
+     "words": "S. No. Course Code Course Title L T P Semester Credits 1 HS102 English 2 0 2 II 3 2 HS104 Design Thinking 0 0 2 II 1 3 HSMC (H-102) Universal Human Values-II: Understanding Harmony and Ethical Human Conduct 2 1 0 II 3 4 HS201 Effective Technical Communication 3 0 0 III 3 5 HS202 Engineering Economics 2 0 0 IV 2 6 HS301 Entrepreneurship and Start-ups 3 0 0 V 3 Total Credits 15",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 10.96,
+   "pages_found": [
+    15,
+    19,
+    16,
+    17,
+    16
+   ],
+   "pages_cited": [
+    17,
+    16
+   ],
+   "right_page_found": true,
+   "auto_mark": false
+  },
+  {
+   "id": "H02",
+   "type": "hard",
+   "question": "A student scores 75% in internal assessment but only 35% in the end semester theory exam. Does the student pass?",
+   "expected": "No. At least 40% is needed in each part separately.",
+   "must": [
+    [
+     "no",
+     "not pass",
+     "fail"
+    ],
+    [
+     "40"
+    ]
+   ],
+   "pages": [
+    21
+   ],
+   "answer": "No, the student does not pass because they scored below 40% in the end semester theory exam.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "The student has to obtain at least 40% marks individually both in internal assessment and end semester exams to pass.",
+     "verified": true
+    },
+    {
+     "number": 5,
+     "words": "At the end of this course a student should be able to ... Apply various statistical tests to determine the measures of central tendency",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 3.37,
+   "pages_found": [
+    21,
+    72,
+    148,
+    11,
+    93
+   ],
+   "pages_cited": [
+    21,
+    93
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "H03",
+   "type": "hard",
+   "question": "In Semester VII, which subjects must Professional Elective III be chosen from?",
+   "expected": "Computer Vision and Image Processing, Natural Language Processing, or Speech Processing",
+   "must": [
+    [
+     "vision"
+    ],
+    [
+     "NLP",
+     "natural language"
+    ],
+    [
+     "speech"
+    ]
+   ],
+   "pages": [
+    27,
+    121
+   ],
+   "answer": "In Semester VII, Professional Elective III must be chosen from Computer Vision and Image processing, Natural Language Processing, or Speech Processing.",
+   "quotes": [
+    {
+     "number": 2,
+     "words": "This professional elective should be one out of Computer Vision and Image processing/NLP/Speech Processing.",
+     "verified": false
+    },
+    {
+     "number": 2,
+     "words": "This professional elective should be one out of Genetic Algorithms / Hidden Markov Models / Artificial Neural Networks / Support Vector Machines.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 3.84,
+   "pages_found": [
+    18,
+    121,
+    27,
+    15,
+    18
+   ],
+   "pages_cited": [
+    121
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "H04",
+   "type": "hard",
+   "question": "How many credits do Summer Internship I and Summer Internship II carry together, and how long is each one?",
+   "expected": "4.5 credits together (1.5 + 3); each is 3 to 4 weeks",
+   "must": [
+    [
+     "4.5"
+    ],
+    [
+     "3 to 4",
+     "3-4",
+     "three to four"
+    ]
+   ],
+   "pages": [
+    19,
+    26,
+    27,
+    110,
+    122
+   ],
+   "answer": "Summer Internship I and Summer Internship II each carry 1.5 credits. Summer Internship I is performed in the summer break between Semester IV and V, while Summer Internship II is performed in the summer break between Semester VI and VII.",
+   "quotes": [
+    {
+     "number": 2,
+     "words": "ECC301 Summer Internship – I - - - - 1.5",
+     "verified": false
+    },
+    {
+     "number": 4,
+     "words": "EEC301 Summer Internship - I - - - V 1.5",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 4.36,
+   "pages_found": [
+    122,
+    110,
+    26,
+    19,
+    27
+   ],
+   "pages_cited": [
+    110,
+    19
+   ],
+   "right_page_found": true,
+   "auto_mark": false
+  },
+  {
+   "id": "H05",
+   "type": "hard",
+   "question": "In which semester is Design Thinking (HS104) taught? Is the document consistent about this?",
+   "expected": "Not consistent: the humanities course table says Semester II, the semester plan says Semester I",
+   "must": [
+    [
+     "inconsisten",
+     "not consistent",
+     "contradict",
+     "conflict",
+     "both",
+     "differ"
+    ],
+    [
+     "II"
+    ]
+   ],
+   "pages": [
+    16,
+    25
+   ],
+   "answer": "Design Thinking (HS104) is taught in Semester I. The document is consistent about this.",
+   "quotes": [
+    {
+     "number": 2,
+     "words": "2 HS104 Design Thinking 0 0 2 II 1",
+     "verified": true
+    },
+    {
+     "number": 4,
+     "words": "SEMESTER I S. No. Course Code Course Title L T P Credit 6 HS104 Design Thinking 0 0 2 1",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 4.56,
+   "pages_found": [
+    49,
+    16,
+    50,
+    25,
+    75
+   ],
+   "pages_cited": [
+    16,
+    25
+   ],
+   "right_page_found": true,
+   "auto_mark": false
+  },
+  {
+   "id": "H06",
+   "type": "hard",
+   "question": "How many credits is Project II worth? Is the document consistent about this?",
+   "expected": "Not consistent: 7 credits in the course tables, 7.5 credits on its own course page",
+   "must": [
+    [
+     "7.5"
+    ],
+    [
+     "inconsisten",
+     "not consistent",
+     "contradict",
+     "conflict",
+     "differ"
+    ]
+   ],
+   "pages": [
+    19,
+    27,
+    125
+   ],
+   "answer": "Project II is worth 7 credits. The document is consistent about this.",
+   "quotes": [
+    {
+     "number": 3,
+     "words": "E(EC) Project - II - - - VIII 7",
+     "verified": false
+    },
+    {
+     "number": 5,
+     "words": "S. No. Course Code Course Title L T P Semester Credits 5 EEC402 Project - II - - - VIII 7",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 4.41,
+   "pages_found": [
+    99,
+    15,
+    19,
+    16,
+    16
+   ],
+   "pages_cited": [
+    19,
+    16
+   ],
+   "right_page_found": true,
+   "auto_mark": false
+  },
+  {
+   "id": "H07",
+   "type": "hard",
+   "question": "Which semester has the highest total credits and which has the lowest?",
+   "expected": "Highest: Semester III (27.5). Lowest: Semester VIII (16).",
+   "must": [
+    [
+     "27.5"
+    ],
+    [
+     "VIII"
+    ],
+    [
+     "16"
+    ]
+   ],
+   "pages": [
+    25,
+    26,
+    27
+   ],
+   "answer": "Semester VIII has the highest total credits (16), and Semester VI has the lowest total credits (17).",
+   "quotes": [
+    {
+     "number": 2,
+     "words": "Total Credits 15",
+     "verified": true
+    },
+    {
+     "number": 4,
+     "words": "Total Credits 15",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 2.99,
+   "pages_found": [
+    15,
+    16,
+    17,
+    19,
+    27
+   ],
+   "pages_cited": [
+    16,
+    19
+   ],
+   "right_page_found": true,
+   "auto_mark": false
+  },
+  {
+   "id": "H08",
+   "type": "hard",
+   "question": "Which newer big data systems does the course on managing large datasets name as competing to replace Hadoop?",
+   "expected": "Spark, Storm, Giraph and Hive",
+   "must": [
+    [
+     "Spark"
+    ],
+    [
+     "Storm"
+    ],
+    [
+     "Giraph"
+    ],
+    [
+     "Hive"
+    ]
+   ],
+   "pages": [
+    96,
+    97
+   ],
+   "answer": "The newer big data systems named as competing to replace Hadoop are Spark, Storm, Giraph, and Hive.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "important and next generation systems like Spark, Storm, Giraph and Hive etc. that are vying to replace Hadoop (a popular implementation of MapReduce) as the de-facto big data processing platform of tomorrow.",
+     "verified": true
+    },
+    {
+     "number": 2,
+     "words": "Text Books: 2. V.K. Jain, Big Data and Hadoop, Khanna Book Publishing Company 2020. 3. V.K. Jain, Data Science and Analytics (with Python, R and SPSS Programming), Khanna Book Publishing Company. 4. P. J. Sadalage, M. Fowler, ",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 6.66,
+   "pages_found": [
+    96,
+    97,
+    97,
+    104,
+    103
+   ],
+   "pages_cited": [
+    96,
+    97
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "H09",
+   "type": "hard",
+   "question": "Which two Semester IV courses include MATLAB in their course content?",
+   "expected": "Introduction to Artificial Intelligence (PC202) and Statistical Analysis and Computing (PC204)",
+   "must": [
+    [
+     "Artificial Intelligence",
+     "PC202"
+    ],
+    [
+     "Statistical",
+     "PC204"
+    ]
+   ],
+   "pages": [
+    92,
+    93
+   ],
+   "answer": "The two Semester IV courses that include MATLAB in their course content are PC204 Statistical Analysis and Computing and PC208 Machine Learning.",
+   "quotes": [
+    {
+     "number": 1,
+     "words": "Statistical analyses using R and Python, and MATLAB",
+     "verified": true
+    },
+    {
+     "number": 4,
+     "words": "Unit-1: Ecosystem ... Unit–2: Air and, Noise Pollution ... Unit–3: Water and Soil Pollution ... Unit–4: Energy Sources ... Unit–5: Solid and Electronic Waste",
+     "verified": false
+    }
+   ],
+   "refused": false,
+   "seconds": 4.54,
+   "pages_found": [
+    93,
+    121,
+    18,
+    89,
+    26
+   ],
+   "pages_cited": [
+    93,
+    89
+   ],
+   "right_page_found": true,
+   "auto_mark": false
+  },
+  {
+   "id": "H10",
+   "type": "hard",
+   "question": "A student wants to build a voice assistant that understands speech and talks back. Which elective fits best?",
+   "expected": "Speech Processing (recognition, synthesis, dialogue management, digital assistants)",
+   "must": [
+    [
+     "Speech Processing"
+    ]
+   ],
+   "pages": [
+    127,
+    131,
+    132
+   ],
+   "answer": "The elective that fits best for a student wanting to build a voice assistant that understands speech and talks back is Speech Processing. Additionally, the Tacotron course outcome on end-to-end speech synthesis would be useful for the voice assistant's talking back functionality.",
+   "quotes": [
+    {
+     "number": 3,
+     "words": "Learn how to build real NLP system using software tools and technologies and build a project.",
+     "verified": true
+    },
+    {
+     "number": 4,
+     "words": "Tacotron: Towards end-to-end speech synthesis. arXiv. 2017.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 4.0,
+   "pages_found": [
+    131,
+    132,
+    131,
+    132,
+    127
+   ],
+   "pages_cited": [
+    131,
+    132
+   ],
+   "right_page_found": true,
+   "auto_mark": true
+  },
+  {
+   "id": "N01",
+   "type": "not_in_doc",
+   "question": "What is the annual tuition fee for this B.Tech program?",
+   "expected": "NOT IN DOCUMENT",
+   "must": [],
+   "pages": [],
+   "answer": "This is not in the document.",
+   "quotes": [],
+   "refused": true,
+   "seconds": 1.63,
+   "pages_found": [
+    15,
+    99,
+    147,
+    147,
+    154
+   ],
+   "pages_cited": [],
+   "right_page_found": null,
+   "auto_mark": true
+  },
+  {
+   "id": "N02",
+   "type": "not_in_doc",
+   "question": "What minimum JEE Main rank is needed for admission to this program?",
+   "expected": "NOT IN DOCUMENT",
+   "must": [],
+   "pages": [],
+   "answer": "This is not in the document.",
+   "quotes": [],
+   "refused": true,
+   "seconds": 1.76,
+   "pages_found": [
+    20,
+    72,
+    57,
+    147,
+    148
+   ],
+   "pages_cited": [],
+   "right_page_found": null,
+   "auto_mark": true
+  },
+  {
+   "id": "N03",
+   "type": "not_in_doc",
+   "question": "What is the average placement salary of graduates of this program?",
+   "expected": "NOT IN DOCUMENT",
+   "must": [],
+   "pages": [],
+   "answer": "This is not in the document.",
+   "quotes": [],
+   "refused": true,
+   "seconds": 2.13,
+   "pages_found": [
+    7,
+    15,
+    147,
+    148,
+    147
+   ],
+   "pages_cited": [],
+   "right_page_found": null,
+   "auto_mark": true
+  },
+  {
+   "id": "N04",
+   "type": "not_in_doc",
+   "question": "What minimum attendance percentage does a student need to avoid the FR grade?",
+   "expected": "NOT IN DOCUMENT (FR is mentioned, the percentage is not: a trap)",
+   "must": [],
+   "pages": [],
+   "answer": "A student needs at least 40% attendance in both internal assessment and end semester exams to avoid the FR grade.",
+   "quotes": [
+    {
+     "number": 3,
+     "words": "The student has to obtain at least 40% marks individually both in internal assessment and end semester exams to pass.",
+     "verified": true
+    },
+    {
+     "number": 3,
+     "words": "The student has to obtain at least 40% marks individually both in internal assessment and end semester exams to pass.",
+     "verified": true
+    }
+   ],
+   "refused": false,
+   "seconds": 3.73,
+   "pages_found": [
+    21,
+    72,
+    21,
+    149,
+    66
+   ],
+   "pages_cited": [
+    21
+   ],
+   "right_page_found": null,
+   "auto_mark": false
+  },
+  {
+   "id": "N05",
+   "type": "not_in_doc",
+   "question": "In which semester do students learn prompt engineering for large language models?",
+   "expected": "NOT IN DOCUMENT (a 2021 curriculum: a trap)",
+   "must": [],
+   "pages": [],
+   "answer": "This is not in the document.",
+   "quotes": [],
+   "refused": true,
+   "seconds": 1.2,
+   "pages_found": [
+    131,
+    103,
+    131,
+    132,
+    130
+   ],
+   "pages_cited": [],
+   "right_page_found": null,
+   "auto_mark": true
+  }
+ ]
+}
