@@ -44,8 +44,8 @@
 const byId = id => document.getElementById(id)
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e }
 
-for (const text of ["How long is the induction program?",
-                    "A student scores 75% in internals but 35% in the end semester exam. Do they pass?",
+for (const text of ["A student scores 75% in internals but 35% in the end semester exam. Do they pass?",
+                    "How long is the induction program?",
                     "How often must an industrial visit be arranged for students?",
                     "What is the annual tuition fee?"]) {
   const b = make("button", text); b.type = "button"
