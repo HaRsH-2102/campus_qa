@@ -3,3 +3,5 @@ models/
 runtime/
 __pycache__/
 *.log
+eval/*
+!eval/evaluation_sheet.xlsx

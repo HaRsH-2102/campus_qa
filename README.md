@@ -27,7 +27,7 @@ No graphics card is needed. If answers look broken, your graphics driver may be 
 
 ## Results
 
-I tested in two rounds. All questions, answers and marks are in [eval/evaluation_sheet.xlsx](eval/evaluation_sheet.xlsx).
+I tested in two rounds. All questions, answers and marks are in [eval/evaluation_sheet.xlsx](eval/evaluation_sheet.xlsx). Each set of questions was saved before the version it tests was run. The commit history shows this and holds the test scripts.
 
 ### Round 1: change one thing
 
@@ -83,19 +83,7 @@ A green box shows where an answer came from, not that it is right.
 
 ## University list
 
-[universities/university_scoring_sheet.xlsx](universities/university_scoring_sheet.xlsx) ranks 25 private universities by fit for an AI enabled campus. The best ranked universities are often not the best fit, because several already have a campus-wide AI deal. Change a weight in the sheet and the ranking updates.
-
-## Repeat the tests
-
-```powershell
-.venv\Scripts\python eval\evaluate.py --version first --prompt cite_first      # round 1, before
-.venv\Scripts\python eval\evaluate.py --version first                          # round 1, after
-.venv\Scripts\python eval\evaluate.py                                          # improved, original 25
-.venv\Scripts\python eval\evaluate.py --questions unseen_questions             # improved, unseen 20
-.venv\Scripts\python universities\score.py
-```
-
-A new run overwrites the saved results file. Answers can differ a little between computers. For the hybrid test, first run `setup_local.py --with-search-model`, then add `--search hybrid`.
+[universities/university_scoring_sheet.xlsx](universities/university_scoring_sheet.xlsx) ranks 25 private universities by fit for an AI enabled campus. The best ranked universities are often not the best fit, because several already have a campus-wide AI deal. Change a weight in the sheet and the ranking updates. `python universities/score.py` prints the same ranking.
 
 ## Limits
 
