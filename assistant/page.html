@@ -44,9 +44,9 @@
 const byId = id => document.getElementById(id)
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e }
 
-for (const text of ["A student scores 75% in internals but 35% in the end semester exam. Do they pass?",
+for (const text of ["How often must an industrial visit be arranged for students?",
+                    "A student scores 75% in internals but 35% in the end semester exam. Do they pass?",
                     "How many credits is Project II worth? Is the document consistent?",
-                    "How often must an industrial visit be arranged for students?",
                     "What is the annual tuition fee?"]) {
   const b = make("button", text); b.type = "button"
   b.onclick = () => { byId("question").value = text; byId("form").requestSubmit() }
@@ -74,11 +74,11 @@ function show(data) {
   const out = byId("result"), box = make("div", "", "answer")
   box.append(make("p", data.answer))
   if (data.withdrawn) box.append(make("div", "The model first gave an answer, but its quoted line was about something else, so the answer was held back.", "check warn"))
-  if (data.by_code) box.append(make("div", "Code compared these pages in the tables. No AI was needed for this answer.", "check good"))
+  if (data.by_code) box.append(make("div", "Normal code worked this out from the page shown below. No AI was needed for this answer.", "check good"))
   else if (!data.refused) box.append(data.quotes_ok
     ? make("div", "The quoted lines are on the page word for word, marked below. That shows where the answer came from, not that it is right, so read the marked line.", "check good")
     : make("div", "Please check this one yourself. At least one line the model quoted is not on the page word for word.", "check warn"))
-  box.append(make("div", `Answered in ${data.seconds} seconds on this computer`, "time"))
+  box.append(make("div", data.seconds < 0.1 ? "Answered instantly on this computer" : `Answered in ${data.seconds} seconds on this computer`, "time"))
   out.replaceChildren(box)
   const cited = data.passages.filter(p => p.cited), others = data.passages.filter(p => !p.cited)
   if (cited.length) out.append(make("h2", data.refused ? "What it looked at" : "Where this answer comes from"), ...cited.map(p => card(p, true, data.quotes)))
