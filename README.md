@@ -27,7 +27,11 @@ No graphics card is needed. If answers look broken, your graphics driver may be 
 
 ## Results
 
-25 questions: 10 easy, 10 hard, 5 whose answer is not in the document. I changed one thing between the two runs: the model must first copy the exact line it relies on, and only then answer.
+I tested in two rounds. All questions, answers and marks are in [eval/evaluation_sheet.xlsx](eval/evaluation_sheet.xlsx).
+
+### Round 1: change one thing
+
+25 questions: 10 easy, 10 hard, 5 whose answer is not in the document. The change: the model must first copy the exact line it relies on, and only then answer.
 
 | | Before | After |
 |---|---|---|
@@ -36,37 +40,46 @@ No graphics card is needed. If answers look broken, your graphics driver may be 
 | Partly correct | 4 | 1 |
 | No usable answer | 5 | 0 |
 | Made something up | 4 of 25 (16%) | **6 of 25 (24%)** |
-| Average response time | 0.6 s | 1.2 s |
+| Average response time | 0.5 s | 1.2 s |
 | Peak memory (RAM) | 2.6 GB | 2.6 GB |
 
-The change gave more right answers, but also two more confident wrong ones. All 25 questions, answers and marks are in [eval/evaluation_sheet.xlsx](eval/evaluation_sheet.xlsx).
-
-**Two more things I tried**
-
-| | Correct | Made up | Average time | RAM |
-|---|---|---|---|---|
-| Add a second search model (hybrid search) | 17 | 8 | 1.3 s | 2.7 GB |
-| Shipped version without a graphics card | 16 | 8 | 13.3 s | 4.1 GB |
-
-Hybrid search did not help, so I left it out.
+The change gave more right answers, but also two more confident wrong ones. Adding a second search model (hybrid search) did not help: 17 correct, 8 made up.
 
 **Three worst failures**
 
-1. It said a student needs 40% attendance. The document gives no attendance figure; 40% is the pass mark. This is the worst one, because it points to a real page.
+1. It said a student needs 40% attendance. The document gives no attendance figure; 40% is the pass mark. This was the worst one, because it pointed to a real page.
 2. It said the document is consistent about Design Thinking and Project II. It is not ([see the list](docs/curriculum_conflicts.md)).
 3. It could not compare credit totals across semesters, and guessed.
 
-**Next fixes:** read the tables into real rows and columns, compare every mention of a course in code, and check that the quoted line is about the thing that was asked.
+### Round 2: fix the causes, test on new questions
+
+I fixed those three causes. Because I had already seen the first 25 questions, I also wrote 20 new ones, saved them before writing the new code, and tested on them once.
+
+| | First version | Improved version |
+|---|---|---|
+| **20 unseen questions, fully correct** | 14 (70%) | **20 (100%)** |
+| Original 25, fully correct | 18 (72%) | 21 (84%) |
+| Made something up, all 45 | 11 (24%) | 3 (7%) |
+| Average response time, all 45 | 1.1 s | 1.5 s |
+
+Do not expect 100% on real questions. The 20 have the same style and author as the first 25, and 4 of the 45 were answered by code without the model.
+
+**Still wrong:** H02, H03 and H04 got worse. The model said 35% is at least 40%, mixed two similar lists, and gave one internship the wrong credits. The same pass or fail question in slightly different words is answered correctly, so it is fragile. **Next fix:** let code do the percentage comparison too.
+
+Without a graphics card: 40 of 45 fully correct (all 20 unseen ones), 3 made up, 15 seconds per answer, 4.1 GB of RAM.
 
 ## How it works
 
-1. `assistant/document.py` cuts the PDF into 289 short passages and remembers the page of each.
-2. `assistant/search.py` finds the 5 passages that share the most rare words with the question.
-3. `assistant/engine.py` runs the model (IBM Granite 4.0 Micro, 3.4 billion parameters) on this computer with llama.cpp.
-4. `assistant/qa.py` asks for a quote first and then an answer, and checks that every quote is on the page word for word.
-5. `app.py` shows the answer, the page and the marked line. A yellow box appears when a quote does not match.
+1. `assistant/document.py` cuts the PDF into short passages. Each one knows its page, course and semester.
+2. `assistant/facts.py` reads the tables with ordinary code, compares pages and writes short fact cards.
+3. `assistant/search.py` finds the 5 passages that share the most rare words with the question. Up to 4 fact cards are added.
+4. `assistant/engine.py` runs the model (IBM Granite 4.0 Micro, 3.4 billion parameters) on this computer with llama.cpp.
+5. `assistant/qa.py` asks for a quote first and then an answer, and checks that every quote is on the page. A second look then asks if the quote is about the thing in the question. If not, the answer is held back.
+6. `app.py` shows the answer, the page and the marked line. A yellow box appears when something needs checking.
 
-The quote check gave a warning on 4 of the 6 made up answers, and also on 5 correct ones. A green box shows where an answer came from, not that it is right.
+A green box shows where an answer came from, not that it is right.
+
+`python find_conflicts.py` lists every place where the curriculum contradicts itself.
 
 ## University list
 
@@ -75,8 +88,10 @@ The quote check gave a warning on 4 of the 6 made up answers, and also on 5 corr
 ## Repeat the tests
 
 ```powershell
-.venv\Scripts\python eval\evaluate.py --prompt cite_first     # before
-.venv\Scripts\python eval\evaluate.py --prompt quote_first    # after
+.venv\Scripts\python eval\evaluate.py --version first --prompt cite_first      # round 1, before
+.venv\Scripts\python eval\evaluate.py --version first                          # round 1, after
+.venv\Scripts\python eval\evaluate.py                                          # improved, original 25
+.venv\Scripts\python eval\evaluate.py --questions unseen_questions             # improved, unseen 20
 .venv\Scripts\python universities\score.py
 ```
 
@@ -86,8 +101,9 @@ A new run overwrites the saved results file. Answers can differ a little between
 
 - Tested only on Windows 11 with an Intel i7-14650HX, 16 GB RAM and an RTX 4060. The Mac (Apple chip) and Linux downloads are set up but not tested.
 - Times were measured with the laptop plugged in. On battery the same answers took about 3 seconds, and 7 to 15 seconds at 25% charge, because Windows slows the graphics card.
-- 25 questions is a small test. One answer moves the score by 4 points.
-- English only. Tables are its weak spot.
+- 45 questions is a small test, and one person (with AI help) wrote them all.
+- The fact cards know the table layout of this curriculum only. Another document needs new patterns in `facts.py`.
+- English only.
 
 ### Other computers
 
@@ -95,7 +111,7 @@ There is no ready download for Intel Macs. Install llama.cpp yourself and put `l
 
 ## AI tools used
 
-Claude Code (Claude Opus 5.6) wrote most of the code, drafted the 25 questions, gave the first marks, researched the universities and drafted this page, under my direction and review. The questions and their answers were saved in the first commit, before the assistant was run.
+Claude Code (Claude Opus 5.6) wrote most of the code, drafted the questions, gave the first marks, researched the universities and drafted this page, under my direction and review. Each set of questions was saved before the version it tests was run.
 
 ## Sources and licences
 
