@@ -1,11 +1,13 @@
 """Run once: python setup_local.py
 
-Downloads the three files the assistant needs, then checks each one against a
+Downloads the two files the assistant needs, then checks each one against a
 fixed SHA-256 fingerprint. After this step the assistant never needs the internet.
 
   1. llama.cpp  - the small program that runs the language model (about 30 MB)
   2. granite    - the language model that writes the answer      (2.1 GB)
-  3. bge-small  - the search model that finds similar passages   (67 MB)
+
+Only to repeat the hybrid search experiment: python setup_local.py --with-search-model
+  3. bge-small  - a search model that compares meanings          (67 MB)
 """
 import hashlib
 import platform
@@ -24,12 +26,12 @@ RUNTIME = ROOT / "runtime"
 HF = "https://huggingface.co"
 LLAMA = "https://github.com/ggml-org/llama.cpp/releases/download/b13729/llama-b13729-bin-"
 
-MODEL_FILES = [
-    (f"{HF}/ibm-granite/granite-4.0-micro-GGUF/resolve/55cded3dcb8ab9f0fdd5373f4e960ffb7fda1c61/granite-4.0-micro-Q4_K_M.gguf",
-     "97c417dcc0534b0737c74016fb2af083cb17c3b51eaac621192d23961b7024eb"),
-    (f"{HF}/CompendiumLabs/bge-small-en-v1.5-gguf/resolve/d32f8c040ea3b516330eeb75b72bcc2d3a780ab7/bge-small-en-v1.5-f16.gguf",
-     "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999"),
-]
+CHAT_MODEL = (
+    f"{HF}/ibm-granite/granite-4.0-micro-GGUF/resolve/55cded3dcb8ab9f0fdd5373f4e960ffb7fda1c61/granite-4.0-micro-Q4_K_M.gguf",
+    "97c417dcc0534b0737c74016fb2af083cb17c3b51eaac621192d23961b7024eb")
+SEARCH_MODEL = (
+    f"{HF}/CompendiumLabs/bge-small-en-v1.5-gguf/resolve/d32f8c040ea3b516330eeb75b72bcc2d3a780ab7/bge-small-en-v1.5-f16.gguf",
+    "f0b2fef971e8366438bfd2d9aefea1b0115919389448806d290237f638bae999")
 
 # (operating system, processor) -> (file name ending, SHA-256)
 RUNTIMES = {
@@ -82,6 +84,7 @@ def download(url, target, sha256):
 
 def main():
     started = time.time()
+    files = [CHAT_MODEL] + ([SEARCH_MODEL] if "--with-search-model" in sys.argv else [])
     machine = platform.machine().lower()
     processor = "arm64" if machine in ("arm64", "aarch64") else "x64"
     choice = RUNTIMES.get((platform.system(), processor))
@@ -94,15 +97,18 @@ def main():
 
     ending, sha256 = choice
     archive = RUNTIME / ending
-    print("Step 1 of 3: model runtime")
+    print(f"Step 1 of {len(files) + 1}: model runtime")
     download(LLAMA + ending, archive, sha256)
-    if ending.endswith(".zip"):
-        zipfile.ZipFile(archive).extractall(RUNTIME)
-    else:
-        tarfile.open(archive).extractall(RUNTIME)
+    unpacked = RUNTIME / "unpacked.txt"  # written last, so a half finished unpack is repeated
+    if not unpacked.exists() or unpacked.read_text() != sha256:
+        if ending.endswith(".zip"):
+            zipfile.ZipFile(archive).extractall(RUNTIME)
+        else:
+            tarfile.open(archive).extractall(RUNTIME)
+        unpacked.write_text(sha256)
 
-    for step, (url, sha256) in enumerate(MODEL_FILES, start=2):
-        print(f"Step {step} of 3: {url.rsplit('/', 1)[1]}")
+    for step, (url, sha256) in enumerate(files, start=2):
+        print(f"Step {step} of {len(files) + 1}: {url.rsplit('/', 1)[1]}")
         download(url, MODELS / url.rsplit("/", 1)[1], sha256)
     print(f"Setup finished in {(time.time() - started)/60:.1f} minutes. Next: python app.py")
 

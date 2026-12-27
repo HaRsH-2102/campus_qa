@@ -74,7 +74,7 @@ function show(data) {
   const out = byId("result"), box = make("div", "", "answer")
   box.append(make("p", data.answer))
   if (!data.refused) box.append(data.quotes_ok
-    ? make("div", "The lines used for this answer were found word for word in the PDF. They are marked below.", "check good")
+    ? make("div", "The quoted lines are on the page word for word, marked below. That shows where the answer came from, not that it is right, so read the marked line.", "check good")
     : make("div", "Please check this one yourself. At least one line the model quoted is not on the page word for word.", "check warn"))
   box.append(make("div", `Answered in ${data.seconds} seconds on this computer`, "time"))
   out.replaceChildren(box)

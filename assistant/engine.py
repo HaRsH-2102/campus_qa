@@ -1,4 +1,4 @@
-"""Starts the two local model servers (llama.cpp) and talks to them on 127.0.0.1 only."""
+"""Starts the local model server (llama.cpp) and talks to it on 127.0.0.1 only."""
 import atexit
 import json
 import os
@@ -17,11 +17,12 @@ CHAT_MODEL = ROOT / "models" / "granite-4.0-micro-Q4_K_M.gguf"
 SEARCH_MODEL = ROOT / "models" / "bge-small-en-v1.5-f16.gguf"
 
 
-def _server_program():
+def _server_program(model):
     name = "llama-server.exe" if os.name == "nt" else "llama-server"
     found = sorted((ROOT / "runtime").rglob(name))
-    if not found or not CHAT_MODEL.exists() or not SEARCH_MODEL.exists():
-        raise SystemExit("Models are missing. Please run this first: python setup_local.py")
+    if not found or not model.exists():
+        extra = " --with-search-model" if model == SEARCH_MODEL else ""
+        raise SystemExit(f"The model is not here yet. Please run this first: python setup_local.py{extra}")
     return found[0]
 
 
@@ -33,7 +34,7 @@ def _free_port():
 
 class LocalModel:
     def __init__(self, model, extra, cpu_only=False):
-        program = _server_program()
+        program = _server_program(model)
         self.url = f"http://127.0.0.1:{(port := _free_port())}"
         command = [str(program), "-m", str(model), "--host", "127.0.0.1", "--port", str(port), *extra]
         if cpu_only:
