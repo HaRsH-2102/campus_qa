@@ -20,6 +20,10 @@
   .examples button { padding:6px 12px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:14.5px; text-align:left }
   .answer { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:22px 24px }
   .answer p { margin:0; font-size:20px; white-space:pre-wrap }
+  .check { margin-top:14px; padding:10px 14px; border-radius:8px; font-size:15.5px }
+  .good { background:#e6f5ec; color:#14532d }
+  .warn { background:#fff3cf; color:#5c4300 }
+  mark { background:#ffe38a; padding:1px 0 }
   .time { margin-top:12px; color:var(--soft); font-size:14.5px }
   h2 { font-size:17px; margin:28px 0 10px }
   details { background:var(--paper); border:1px solid var(--line); border-radius:10px; margin-bottom:8px }
@@ -68,17 +72,38 @@ byId("form").onsubmit = async event => {
 
 function show(data) {
   const out = byId("result"), box = make("div", "", "answer")
-  box.append(make("p", data.answer), make("div", `Answered in ${data.seconds} seconds on this computer`, "time"))
+  box.append(make("p", data.answer))
+  if (!data.refused) box.append(data.quotes_ok
+    ? make("div", "The lines used for this answer were found word for word in the PDF. They are marked below.", "check good")
+    : make("div", "Please check this one yourself. At least one line the model quoted is not on the page word for word.", "check warn"))
+  box.append(make("div", `Answered in ${data.seconds} seconds on this computer`, "time"))
   out.replaceChildren(box)
   const cited = data.passages.filter(p => p.cited), others = data.passages.filter(p => !p.cited)
-  if (cited.length) out.append(make("h2", "Where this answer comes from"), ...cited.map(p => card(p, true)))
-  if (others.length) out.append(make("h2", data.refused ? "Closest passages it checked" : "Other passages it checked"), ...others.map(p => card(p, false)))
+  if (cited.length) out.append(make("h2", "Where this answer comes from"), ...cited.map(p => card(p, true, data.quotes)))
+  if (others.length) out.append(make("h2", data.refused ? "Closest passages it checked" : "Other passages it checked"), ...others.map(p => card(p, false, [])))
 }
 
-function card(p, open) {
+// Marks the quoted words inside the passage. Spaces and line breaks may differ, so any gap is allowed between words.
+function marked(text, quotes) {
+  const pre = make("pre")
+  const found = quotes.filter(q => q.verified).map(q => {
+    const pattern = q.words.trim().split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("\\s+")
+    return new RegExp(pattern, "i").exec(text)
+  }).filter(Boolean).sort((a, b) => a.index - b.index)
+  let at = 0
+  for (const hit of found) {
+    if (hit.index < at) continue
+    pre.append(text.slice(at, hit.index), make("mark", hit[0]))
+    at = hit.index + hit[0].length
+  }
+  pre.append(text.slice(at))
+  return pre
+}
+
+function card(p, open, quotes) {
   const d = make("details", "", open ? "cited" : ""); d.open = open
   const link = make("a", "Open this page in the PDF"); link.href = `/document.pdf#page=${p.page}`; link.target = "_blank"
-  d.append(make("summary", `[${p.number}] PDF page ${p.page}` + (p.printed ? ` (printed page ${p.printed})` : "")), make("pre", p.text), link)
+  d.append(make("summary", `[${p.number}] PDF page ${p.page}` + (p.printed ? ` (printed page ${p.printed})` : "")), marked(p.text, quotes.filter(q => q.number === p.number)), link)
   return d
 }
 </script>

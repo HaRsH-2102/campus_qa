@@ -51,7 +51,7 @@ def read_reply(reply, found):
     """Splits a quote-first reply into the answer and its quotes, and checks every quote against the page."""
     quotes = []
     for number, words in re.findall(r"Quote\s*\[?(\d+)\]?\s*:\s*(.+)", reply):
-        number, words = int(number), words.strip().strip('"\u201c\u201d')
+        number, words = int(number), words.replace("\\n", " ").strip().strip('"\u201c\u201d')
         if 1 <= number <= len(found) and plain(words):
             quotes.append({"number": number, "words": words,
                            "verified": plain(words) in plain(found[number - 1].text)})
@@ -90,7 +90,8 @@ class Assistant:
         cited = {q["number"] for q in quotes} | {int(n) for n in re.findall(r"\[(\d+)\]", answer)}
         refused = bool(REFUSAL.search(answer))
         return {
-            "question": question, "answer": answer, "refused": refused, "quotes": quotes, "raw": reply,
+            "question": question, "answer": answer, "refused": refused, "quotes": quotes,
+            "quotes_ok": bool(quotes) and all(q["verified"] for q in quotes), "raw": reply,
             "seconds": round(time.perf_counter() - started, 2),
             "passages": [{"number": n, "page": p.page, "printed": p.printed, "text": p.text,
                           "cited": n in cited} for n, p in enumerate(found, 1)],
