@@ -1,0 +1,22 @@
+[
+ {"id":"D01","type":"hard","question":"can a student with 42% internal and 41% final exam marks pass","expected":"Yes, both parts are at least 40%","must":[["yes","pass"]],"pages":[21]},
+ {"id":"D02","type":"hard","question":"i got 90 in internals but 39 in end sem did i pass","expected":"No, the end semester part is below 40%","must":[["no","not pass","fail"]],"pages":[21]},
+ {"id":"D03","type":"hard","question":"what subjects are there in semester 5","expected":"PC301 Large datasets lab, PC303 IoT and Embedded Computing, PC305 Applied AI, Professional Elective I, Open Elective I, HS301 Entrepreneurship, AU301 Indian Constitution, EEC301 Summer Internship I","must":[["Applied AI"],["IoT"],["Entrepreneurship"],["Constitution"],["Internship"],["Professional Elective"],["Open Elective"]],"pages":[26]},
+ {"id":"D04","type":"hard","question":"list semester 2 courses","expected":"Chemistry I, Mathematics II, Programming for Problem Solving, English, Workshop/Manufacturing Practices, Universal Human Values II","must":[["Chemistry"],["Mathematics"],["Programming"],["English"],["Workshop"],["Human Values"]],"pages":[25]},
+ {"id":"D05","type":"easy","question":"grade for 52 marks","expected":"CC/C+","must":[["CC"]],"pages":[21]},
+ {"id":"D06","type":"easy","question":"what grade is 40 marks","expected":"DD/D","must":[["DD"]],"pages":[21]},
+ {"id":"D07","type":"easy","question":"in which sem is computer networks","expected":"Semester VI","must":[["VI"]],"pages":[18,27,116]},
+ {"id":"D08","type":"easy","question":"how many credits for sports and yoga","expected":"0 credits (audit course)","must":[["0","no credit","zero"]],"pages":[20,25,46]},
+ {"id":"D09","type":"easy","question":"project 1 credits","expected":"3 credits","must":[["3"]],"pages":[19,27,122]},
+ {"id":"D10","type":"hard","question":"how many practical hours per week in applied ai","expected":"3 hours","must":[["3","three"]],"pages":[18,26,105]},
+ {"id":"D11","type":"easy","question":"what programming languages are used in the large datasets lab","expected":"Python and R (with map-reduce)","must":[["Python"],["R"]],"pages":[103]},
+ {"id":"D12","type":"hard","question":"how many courses are in semester 8","expected":"4","must":[["4","four"]],"pages":[27]},
+ {"id":"D13","type":"easy","question":"how long is summer internship 1","expected":"3 to 4 weeks","must":[["3 to 4","3-4","three to four"]],"pages":[110]},
+ {"id":"D14","type":"hard","question":"does semester 6 have more credits than semester 8","expected":"Yes, 17 against 16","must":[["yes","more"]],"pages":[27]},
+ {"id":"D15","type":"easy","question":"who wrote The Lean Startup book in the entrepreneurship course","expected":"Eric Ries","must":[["Ries"]],"pages":[108]},
+ {"id":"D16","type":"easy","question":"what activities are in the induction program","expected":"Physical activity, creative arts, universal human values, literary, proficiency modules, lectures by eminent people, visits to local areas, familiarization","must":[["Physical"],["Creative"]],"pages":[20,147,148,149]},
+ {"id":"D17","type":"not_in_doc","question":"what is the fee for a supplementary exam","expected":"NOT IN DOCUMENT","must":[],"pages":[]},
+ {"id":"D18","type":"not_in_doc","question":"which company gives the highest package","expected":"NOT IN DOCUMENT","must":[],"pages":[]},
+ {"id":"D19","type":"not_in_doc","question":"what time do classes start","expected":"NOT IN DOCUMENT","must":[],"pages":[]},
+ {"id":"D20","type":"not_in_doc","question":"how many days leave can i take in a semester","expected":"NOT IN DOCUMENT (a trap: attendance is mentioned, a limit is not)","must":[],"pages":[]}
+]
