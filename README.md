@@ -11,8 +11,8 @@ Built for the Reducate.ai AI and Data Science Intern assignment by Harshal More.
 You need Python 3.11 or newer, 8 GB of RAM and 4 GB of free disk space. On Windows:
 
 ```powershell
-git clone https://github.com/HaRsH-2102/campus-qa.git
-cd campus-qa
+git clone https://github.com/HaRsH-2102/campus_qa.git
+cd campus_qa
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python setup_local.py
