@@ -53,26 +53,27 @@ The change gave more right answers, but also two more confident wrong ones. Addi
 
 ### Round 2: fix the causes, test on new questions
 
-I fixed those three causes. Because I had already seen the first 25 questions, I also wrote 20 new ones, saved them before writing the new code, and tested on them once.
+I fixed those three causes. An in-between version did well on 20 new questions, but I noticed that everyday wording such as "sem 3" or "project 2" still confused it. So I saved 20 questions in that style, fixed the problem, and tested on them once.
 
-| | First version | Improved version |
+| Fully correct | First version | Final version |
 |---|---|---|
-| **20 unseen questions, fully correct** | 14 (70%) | **20 (100%)** |
-| Original 25, fully correct | 18 (72%) | 21 (84%) |
-| Made something up, all 45 | 11 (24%) | 3 (7%) |
-| Average response time, all 45 | 1.1 s | 1.5 s |
+| Original 25 questions | 18 (72%) | 24 (96%) |
+| Set 2, 20 questions | 14 (70%) | 20 (100%) |
+| **Everyday wording, 20 questions** | 10 (50%) | **18 (90%)** |
+| All 65 | 42 (65%) | **62 (95%)** |
+| Made something up, all 65 | 19 (29%) | 3 (5%) |
 
-Do not expect 100% on real questions. The 20 have the same style and author as the first 25, and 4 of the 45 were answered by code without the model.
+The everyday set is the fairest test. The fixes came from failures in the other two. Code alone, without the model, answered 11 of the 65, and the app says so on screen. Real students will ask in ways these sets do not cover, so expect less.
 
-**Still wrong:** H02, H03 and H04 got worse. The model said 35% is at least 40%, mixed two similar lists, and gave one internship the wrong credits. The same pass or fail question in slightly different words is answered correctly, so it is fragile. **Next fix:** let code do the percentage comparison too.
+**Still wrong:** H09 (which courses use MATLAB), D08 (credits of one course mixed up with the whole semester) and D19 (it answers "after the induction" when asked what time classes start). The sheet lists the next fix for each.
 
-Without a graphics card: 40 of 45 fully correct (all 20 unseen ones), 3 made up, 15 seconds per answer, 4.1 GB of RAM.
+Without a graphics card: 57 of 65 fully correct, 4 made up, 4 held back without an answer, 13 seconds per answer, 4.1 GB of RAM. The false 40% attendance answer came back in that run. Processors round numbers slightly differently, and that changes a few answers.
 
 ## How it works
 
 1. `assistant/document.py` cuts the PDF into short passages. Each one knows its page, course and semester.
-2. `assistant/facts.py` reads the tables with ordinary code, compares pages and writes short fact cards.
-3. `assistant/search.py` finds the 5 passages that share the most rare words with the question. Up to 4 fact cards are added.
+2. `assistant/facts.py` reads the tables with ordinary code, compares pages and writes short fact cards. When these settle a question completely (does a student pass, what is taught in a semester, how many credits together), code answers and the model is not asked.
+3. `assistant/search.py` finds the 5 passages that share the most rare words with the question. A few fact cards are added.
 4. `assistant/engine.py` runs the model (IBM Granite 4.0 Micro, 3.4 billion parameters) on this computer with llama.cpp.
 5. `assistant/qa.py` asks for a quote first and then an answer, and checks that every quote is on the page. A second look then asks if the quote is about the thing in the question. If not, the answer is held back.
 6. `app.py` shows the answer, the page and the marked line. A yellow box appears when something needs checking.
@@ -89,7 +90,7 @@ A green box shows where an answer came from, not that it is right.
 
 - Tested only on Windows 11 with an Intel i7-14650HX, 16 GB RAM and an RTX 4060. The Mac (Apple chip) and Linux downloads are set up but not tested.
 - Times were measured with the laptop plugged in. On battery the same answers took about 3 seconds, and 7 to 15 seconds at 25% charge, because Windows slows the graphics card.
-- 45 questions is a small test, and one person (with AI help) wrote them all.
+- 65 questions is a small test, and one person (with AI help) wrote them all.
 - The fact cards know the table layout of this curriculum only. Another document needs new patterns in `facts.py`.
 - English only.
 
