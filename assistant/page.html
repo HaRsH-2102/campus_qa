@@ -45,7 +45,7 @@ const byId = id => document.getElementById(id)
 const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e }
 
 for (const text of ["A student scores 75% in internals but 35% in the end semester exam. Do they pass?",
-                    "How long is the induction program?",
+                    "How many credits is Project II worth? Is the document consistent?",
                     "How often must an industrial visit be arranged for students?",
                     "What is the annual tuition fee?"]) {
   const b = make("button", text); b.type = "button"
@@ -73,13 +73,15 @@ byId("form").onsubmit = async event => {
 function show(data) {
   const out = byId("result"), box = make("div", "", "answer")
   box.append(make("p", data.answer))
-  if (!data.refused) box.append(data.quotes_ok
+  if (data.withdrawn) box.append(make("div", "The model first gave an answer, but its quoted line was about something else, so the answer was held back.", "check warn"))
+  if (data.by_code) box.append(make("div", "Code compared these pages in the tables. No AI was needed for this answer.", "check good"))
+  else if (!data.refused) box.append(data.quotes_ok
     ? make("div", "The quoted lines are on the page word for word, marked below. That shows where the answer came from, not that it is right, so read the marked line.", "check good")
     : make("div", "Please check this one yourself. At least one line the model quoted is not on the page word for word.", "check warn"))
   box.append(make("div", `Answered in ${data.seconds} seconds on this computer`, "time"))
   out.replaceChildren(box)
   const cited = data.passages.filter(p => p.cited), others = data.passages.filter(p => !p.cited)
-  if (cited.length) out.append(make("h2", "Where this answer comes from"), ...cited.map(p => card(p, true, data.quotes)))
+  if (cited.length) out.append(make("h2", data.refused ? "What it looked at" : "Where this answer comes from"), ...cited.map(p => card(p, true, data.quotes)))
   if (others.length) out.append(make("h2", data.refused ? "Closest passages it checked" : "Other passages it checked"), ...others.map(p => card(p, false, [])))
 }
 
@@ -102,8 +104,12 @@ function marked(text, quotes) {
 
 function card(p, open, quotes) {
   const d = make("details", "", open ? "cited" : ""); d.open = open
-  const link = make("a", "Open this page in the PDF"); link.href = `/document.pdf#page=${p.page}`; link.target = "_blank"
-  d.append(make("summary", `[${p.number}] PDF page ${p.page}` + (p.printed ? ` (printed page ${p.printed})` : "")), marked(p.text, quotes.filter(q => q.number === p.number)), link)
+  const links = p.pages.map(page => {
+    const link = make("a", p.pages.length > 1 ? `Open page ${page}` : "Open this page in the PDF")
+    link.href = `/document.pdf#page=${page}`; link.target = "_blank"; return link
+  })
+  d.append(make("summary", p.is_card ? `[${p.number}] Facts read from the tables on PDF page ${p.pages.join(", ")}`
+    : `[${p.number}] PDF page ${p.page}` + (p.printed ? ` (printed page ${p.printed})` : "") + (p.label ? `, ${p.label}` : "")), marked(p.text, quotes.filter(q => q.number === p.number)), ...links)
   return d
 }
 </script>

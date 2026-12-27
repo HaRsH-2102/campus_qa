@@ -137,7 +137,7 @@ class Assistant:
             if not supported:
                 answer, refused, withdrawn = NOT_FOUND, True, True
             elif clash and re.search("credit|semester", question, re.I):
-                answer += " Note: the document does not agree with itself here. " + " ".join(f"{text}." for _, text in clash)
+                answer += " Note: the document does not agree with itself here (" + "; ".join(text for _, text in clash) + ")."
         return self.result(question, answer, refused, quotes, found, cited, started,
                            raw=reply, withdrawn=withdrawn, second_look=second_look)
 
