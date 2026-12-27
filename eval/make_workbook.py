@@ -59,7 +59,7 @@ def landscape(sheet):
 
 
 # Sheet 2: every question with both answers
-sheet = book.create_sheet("All 25 questions")
+sheet = book.create_sheet("Round 1, all 25")
 header(sheet, 1, ["ID", "Type", "Question", "Correct answer", "PDF pages with the answer", "Answer before", "Mark before",
                   "Answer after", "Mark after", "What went wrong or changed", "PDF pages it cited (after)",
                   "Quote check (after)", "Seconds before", "Seconds after"])
@@ -82,7 +82,7 @@ sheet.print_title_rows = "1:1"
 
 # Sheet 3: the two extra runs
 extra = book.create_sheet("Extra runs")
-put(extra, "A1", "Two more runs with the after version. Neither is used in the before and after table.", bold=True, size=12, wrap=False)
+put(extra, "A1", "Two more round 1 runs with the after version. Neither is used on the Summary sheet.", bold=True, size=12, wrap=False)
 put(extra, "A2", "Hybrid search adds a second model that compares meanings. CPU only switches the graphics card off.", wrap=False)
 header(extra, 4, ["ID", "Question", "Answer with hybrid search", "Mark hybrid", "Seconds hybrid",
                   "Answer on CPU only", "Mark CPU", "Seconds CPU"])
@@ -94,106 +94,144 @@ for n, q in enumerate(questions, 5):
 widths(extra, [6, 38, 48, 14, 10, 48, 14, 10])
 colour_marks(extra, "D5:D29")
 colour_marks(extra, "G5:G29")
+put(extra, "B31", "Fully correct (of 25)", bold=True)
+put(extra, "B32", "Made something up", bold=True)
+put(extra, "B33", "Average seconds", bold=True)
+put(extra, "B34", "Peak memory, RAM (GB)", bold=True)
+for mark, seconds, name in (("D", "E", HYBRID), ("G", "H", CPU)):
+    put(extra, f"{mark}31", f'=COUNTIF({mark}5:{mark}29,"Correct")', bold=True)
+    put(extra, f"{mark}32", f'=COUNTIF({mark}5:{mark}29,"Made up")', bold=True)
+    put(extra, f"{mark}33", f"=AVERAGE({seconds}5:{seconds}29)", bold=True, fmt="0.0")
+    put(extra, f"{mark}34", results[name]["summary"]["peak_ram_mb"] / 1000, bold=True, color="0000FF", fmt="0.0")
 extra.freeze_panes = "C5"
 landscape(extra)
 
-# Sheet 1: the summary, calculated from the other two
+# Sheet 1: the summary, calculated from the other sheets
 top = book.active
 top.title = "Summary"
-put(top, "A1", "Campus Desk evaluation: 25 questions, before and after one change", bold=True, size=15, wrap=False)
+put(top, "A1", "Campus Desk evaluation", bold=True, size=15, wrap=False)
 put(top, "A2", "Document: AICTE Model Curriculum, B.Tech AI and Data Science (157 pages). Model: IBM Granite 4.0 Micro, "
                "3.4 billion parameters, running on the laptop.", wrap=False)
-put(top, "A3", "The one change: before, the model answered and added a page reference. After, it must first copy the line "
-               "it relies on, then answer.", wrap=False)
+put(top, "A3", "Round 1 is the one change the assignment asks for: the model must copy the line it relies on before it answers.", wrap=False)
+put(top, "A4", "Round 2 fixes the causes of the failures. It is the final version, and it was also tested on 20 new questions that neither version had seen.", wrap=False)
 
-Q = "'All 25 questions'!"
-columns = {"B": (f"{Q}$G$2:$G$26", f"{Q}$M$2:$M$26", BEFORE), "C": (f"{Q}$I$2:$I$26", f"{Q}$N$2:$N$26", AFTER),
-           "E": ("'Extra runs'!$D$5:$D$29", "'Extra runs'!$E$5:$E$29", HYBRID),
-           "F": ("'Extra runs'!$G$5:$G$29", "'Extra runs'!$H$5:$H$29", CPU)}
-kind = f"{Q}$B$2:$B$26"
-header(top, 5, ["Measure", "Before", "After", "Change", "Extra: hybrid search", "Extra: CPU only"])
-for letter in "BCDEF":
-    top[f"{letter}5"].alignment = Alignment(horizontal="right", vertical="top", wrap_text=True)
-table = [("Accuracy (fully correct answers out of 25)", "0%", lambda m, s: f'=COUNTIF({m},"Correct")/COUNTA({m})'),
-         ("Easy questions correct (of 10)", "0", lambda m, s: f'=COUNTIFS({kind},"Easy",{m},"Correct")'),
-         ("Hard questions correct (of 10)", "0", lambda m, s: f'=COUNTIFS({kind},"Hard",{m},"Correct")'),
-         ("Not in document: correctly refused (of 5)", "0", lambda m, s: f'=COUNTIFS({kind},"Not in document",{m},"Correct")'),
-         ("Partly correct", "0", lambda m, s: f'=COUNTIF({m},"Partly correct")'),
-         ("No usable answer", "0", lambda m, s: f'=COUNTIF({m},"No answer")'),
-         ("Made something up (count)", "0", lambda m, s: f'=COUNTIF({m},"Made up")'),
-         ("Made something up (share of 25)", "0%", lambda m, s: f'=COUNTIF({m},"Made up")/COUNTA({m})'),
-         ("Average response time (seconds)", "0.0", lambda m, s: f"=AVERAGE({s})"),
-         ("Slowest response (seconds)", "0.0", lambda m, s: f"=MAX({s})")]
-for n, (name, fmt, formula) in enumerate(table, 6):
-    put(top, f"A{n}", name).border = line
-    for letter, (mark, seconds, _) in columns.items():
-        put(top, f"{letter}{n}", formula(mark, seconds), bold=letter == "C", fmt=fmt, across="right").border = line
-    put(top, f"D{n}", f"=C{n}-B{n}", fmt='+0" points";-0" points";0' if fmt == "0%" else f"+{fmt};-{fmt};0", across="right").border = line
-    if fmt == "0%":
-        top[f"D{n}"].value = f"=(C{n}-B{n})*100"
-n = 16
-put(top, f"A{n}", "Peak memory, RAM (GB)").border = line
-for letter, (_, _, name) in columns.items():
-    put(top, f"{letter}{n}", results[name]["summary"]["peak_ram_mb"] / 1000, color="0000FF", bold=letter == "C", fmt="0.0", across="right").border = line
-put(top, f"D{n}", f"=C{n}-B{n}", fmt="+0.0;-0.0;0", across="right").border = line
+R1, R2 = "'Round 1, all 25'!", "'Round 2, all 45'!"
+FIRST_Q, LAST_Q, FIRST_U, LAST_U = 26, 50, 51, 70  # rows on the round 2 sheet: the original 25, then the 20 new ones
 
-put(top, "A18", "What the numbers say", bold=True, size=12)
-QC = f"{Q}$L$2:$L$26"
-AM = f"{Q}$I$2:$I$26"
+
+def area(sheet_name, column, first, last):
+    return f"{sheet_name}${column}${first}:${column}${last}"
+
+
+# column on this sheet: (types, marks, seconds)
+columns = {"B": (area(R1, "B", 2, 26), area(R1, "G", 2, 26), area(R1, "M", 2, 26)),
+           "C": (area(R1, "B", 2, 26), area(R1, "I", 2, 26), area(R1, "N", 2, 26)),
+           "E": (area(R2, "B", FIRST_Q, LAST_Q), area(R2, "H", FIRST_Q, LAST_Q), area(R2, "L", FIRST_Q, LAST_Q)),
+           "F": (area(R2, "B", FIRST_U, LAST_U), area(R2, "F", FIRST_U, LAST_U), area(R2, "K", FIRST_U, LAST_U)),
+           "G": (area(R2, "B", FIRST_U, LAST_U), area(R2, "H", FIRST_U, LAST_U), area(R2, "L", FIRST_U, LAST_U))}
+memory = {"B": BEFORE, "C": AFTER, "E": "improved_questions_gpu", "F": "first_unseen_questions_gpu", "G": "improved_unseen_questions_gpu"}
+header(top, 6, ["Measure", "Round 1: before", "Round 1: after one change", "Change in round 1", "Round 2: final version, same 25",
+                "20 new questions: round 1 version", "20 new questions: final version"])
+for letter in "BCDEFG":
+    top[f"{letter}6"].alignment = Alignment(horizontal="right", vertical="top", wrap_text=True)
+table = [("Accuracy (fully correct)", "0%", '=COUNTIF({m},"Correct")/COUNTA({m})'),
+         ("Fully correct (count)", "0", '=COUNTIF({m},"Correct")'),
+         ("   Easy questions correct", "0", '=COUNTIFS({k},"Easy",{m},"Correct")'),
+         ("   Hard questions correct", "0", '=COUNTIFS({k},"Hard",{m},"Correct")'),
+         ("   Not in document, correctly refused", "0", '=COUNTIFS({k},"Not in document",{m},"Correct")'),
+         ("Partly correct", "0", '=COUNTIF({m},"Partly correct")'),
+         ("No usable answer", "0", '=COUNTIF({m},"No answer")'),
+         ("Made something up (count)", "0", '=COUNTIF({m},"Made up")'),
+         ("Made something up (share)", "0%", '=COUNTIF({m},"Made up")/COUNTA({m})'),
+         ("Average response time (seconds)", "0.0", "=AVERAGE({s})"),
+         ("Slowest response (seconds)", "0.0", "=MAX({s})")]
+for n, (name, fmt, formula) in enumerate(table, 7):
+    put(top, f"A{n}", name, bold=n in (7, 15)).border = line
+    for letter, (k, m, s) in columns.items():
+        put(top, f"{letter}{n}", formula.format(k=k, m=m, s=s), bold=letter in "EG", fmt=fmt, across="right",
+            fill="E4EDFB" if letter in "EG" else None).border = line
+    share = fmt == "0%"
+    put(top, f"D{n}", f"=(C{n}-B{n})*100" if share else f"=C{n}-B{n}",
+        fmt='+0" points";-0" points";0' if share else f"+{fmt};-{fmt};0", across="right").border = line
+put(top, "A18", "Peak memory, RAM (GB)").border = line
+for letter, name in memory.items():
+    put(top, f"{letter}18", results[name]["summary"]["peak_ram_mb"] / 1000, color="0000FF", bold=letter in "EG", fmt="0.0",
+        across="right", fill="E4EDFB" if letter in "EG" else None).border = line
+put(top, "D18", "=C18-B18", fmt="+0.0;-0.0;0", across="right").border = line
+put(top, "A19", "Easy, hard and not in document: 10, 10 and 5 questions in the original set; 8, 7 and 5 in the new set.", size=9, color="5B6780", wrap=False)
+
+put(top, "A21", "What the numbers say", bold=True, size=12)
+all_marks, cpu_marks, cpu_seconds = area(R2, "H", FIRST_Q, LAST_U), area(R2, "N", FIRST_Q, LAST_U), area(R2, "O", FIRST_Q, LAST_U)
 says = [
-    '="Accuracy rose from "&TEXT(B6,"0%")&" to "&TEXT(C6,"0%")&". Easy questions went from "&B7&" to "&C7&" out of 10."',
-    '="It also got more confident when wrong: made up answers went from "&B12&" to "&C12&". H05, H06, H09 and N04 were incomplete or correct before and are now stated wrongly. This is the cost of the change."',
-    f'="The app checks each quoted line against the PDF. The check raised a warning on "&COUNTIFS({QC},"Warning shown",{AM},"Made up")&" of the "&C12&" made up answers, and also on "&COUNTIFS({QC},"Warning shown",{AM},"Correct")&" correct ones. It helps, but it is not proof."',
-    '="Adding a second search model did not help ("&TEXT(E6,"0%")&" correct, slower), so the simpler version ships."',
-    '="Without a graphics card the average answer takes "&TEXT(F14,"0")&" seconds and accuracy was "&TEXT(F6,"0%")&". Small rounding differences between processors change a few answers."',
+    '="Round 1 raised accuracy from "&TEXT(B7,"0%")&" to "&TEXT(C7,"0%")&", but made up answers also went from "&B14&" to "&C14&"."',
+    '="Round 2 cut made up answers on the same 25 from "&C14&" to "&E14&", and accuracy reached "&TEXT(E7,"0%")&"."',
+    '="On 20 new questions the final version got "&G8&" right. The round 1 version got "&F8&". This is the fairest comparison, because the fixes came from failures in the original 25."',
+    f'="Over all 45 questions the final version got "&COUNTIF({all_marks},"Correct")&" fully right and made up "&COUNTIF({all_marks},"Made up")&". The questions share one style and author, so expect less on real student questions."',
+    f'="Without a graphics card the final version got "&COUNTIF({cpu_marks},"Correct")&" of 45 right, at "&TEXT(AVERAGE({cpu_seconds}),"0")&" seconds per answer."',
 ]
-for n, text in enumerate(says, 19):
-    top.merge_cells(f"A{n}:F{n}")
+for n, text in enumerate(says, 22):
+    top.merge_cells(f"A{n}:G{n}")
     put(top, f"A{n}", text)
-    top.row_dimensions[n].height = 29 if n == 20 else 16
+    top.row_dimensions[n].height = 29 if n in (24, 25) else 16
 
-put(top, "A25", "Three worst failures, and what I would fix next", bold=True, size=12, wrap=False)
-header(top, 26, ["Failure", "What it said", "", "What is true", "", "Next fix"])
+put(top, "A28", "Three worst failures of round 1, and what fixed them", bold=True, size=12, wrap=False)
+header(top, 29, ["Failure", "What it said", "", "What is true", "", "Fix added in round 2", "Now"])
 for row, texts in enumerate([
-    ("N04, attendance rule. Worst, because it cites a real page and passes the quote check.",
+    ("N04, attendance rule. Worst, because it cited a real page and passed the quote check.",
      "At least 40% attendance is needed to avoid the FR grade.",
      "The document gives no attendance percentage. 40% is the pass mark.",
-     "Add a second check: does the quoted line talk about the thing asked? If not, refuse."),
+     "A second look asks if the quoted line is about the thing asked.", "Fixed. The answer is held back."),
     ("H05 and H06, conflicts inside the document.",
      "Design Thinking is in Semester II and Project II is 7 credits. The document is consistent.",
      "Design Thinking is also listed in Semester I (page 25). Project II is also 7.5 credits (page 125).",
-     "Collect every mention of a course code first, compare them in code, and show any conflict."),
+     "Code reads the tables and compares what each page says.", "Fixed. It names the pages that differ."),
     ("H07, comparing semester totals.",
      "Highest is Semester IV with 16 credits, lowest is Semester III with 5.5.",
      "Highest is Semester III with 27.5, lowest is Semester VIII with 16.",
-     "Read the credit tables into rows and columns, and let code do the comparing.")], 27):
-    for letter, end, text in zip("ABDF", "ACEF", texts):
+     "Code reads the totals and gives them to the model as clear sentences.", "Fixed.")], 30):
+    for letter, end, text in zip("ABDFG", "ACEFG", texts):
         if letter != end:
             top.merge_cells(f"{letter}{row}:{end}{row}")
         put(top, f"{letter}{row}", text)
-    for letter in "ABCDEF":
+    for letter in "ABCDEFG":
         top[f"{letter}{row}"].border = line
     top.row_dimensions[row].height = 45
 
-put(top, "A31", "How it was measured", bold=True, size=12)
-how = ["The 25 questions and their answers were written and saved before the assistant was run even once. Prompt changes were tried on 7 separate practice questions, not on these 25.",
+put(top, "A34", "What is still wrong in the final version, and what I would fix next", bold=True, size=12, wrap=False)
+header(top, 35, ["Failure", "What it said", "", "What is true", "", "Next fix", ""])
+for row, texts in enumerate([
+    ("H02, pass or fail. Worse than in round 1.", "Yes, the student passes with 35% in the final exam.",
+     "No. Each part needs at least 40%.", "Let code compare the percentages. Worded slightly differently, the model gets it right, so it is fragile."),
+    ("H03, choices for Professional Elective III. Worse than in round 1.", "It added the four choices of Professional Elective IV.",
+     "Only three: computer vision, natural language or speech processing.", "Cut that page into one passage for each elective, and show only the one asked about."),
+    ("H04, internship credits. Worse than in round 1.", "Both internships carry 1.5 credits.",
+     "The first carries 1.5 and the second 3, so 4.5 together.", "Let code add up credits when a question names two courses.")], 36):
+    for letter, end, text in zip("ABDF", "ACEG", texts):
+        if letter != end:
+            top.merge_cells(f"{letter}{row}:{end}{row}")
+        put(top, f"{letter}{row}", text)
+    for letter in "ABCDEFG":
+        top[f"{letter}{row}"].border = line
+    top.row_dimensions[row].height = 32
+
+put(top, "A40", "How it was measured", bold=True, size=12)
+how = ["Each set of questions, with its answers, was saved before the version it tests was run. Changes were tried on separate practice questions (7 in round 1, 19 in round 2), never on the 20 new ones.",
        "Claude (AI) drafted the questions and gave the first marks by comparing each answer with the PDF page. Correct means fully correct. Made up means stated as fact when the document says otherwise, which includes misread tables.",
-       "25 questions is a small test: one answer moves the score by 4 points. Run the same test again with eval/evaluate.py.",
-       "Laptop: Intel i7-14650HX, 16 GB RAM, NVIDIA RTX 4060 8 GB, Windows 11, plugged in. On battery the same answers were about 3 times slower. Memory is main memory (RAM) of the model process and does not include graphics card memory. Blue figures were measured by the test script and typed in."]
-for n, text in enumerate(how, 32):
-    top.merge_cells(f"A{n}:F{n}")
+       "45 questions is a small test. Run it again with eval/evaluate.py. Two more round 1 runs, with a second search model and without a graphics card, are on the last sheet.",
+       "Laptop: Intel i7-14650HX, 16 GB RAM, NVIDIA RTX 4060 8 GB, Windows 11, plugged in. On battery round 1 was about 3 times slower. Memory is main memory (RAM) of the model process, not graphics card memory. Blue figures were measured by the test script and typed in."]
+for n, text in enumerate(how, 41):
+    top.merge_cells(f"A{n}:G{n}")
     put(top, f"A{n}", text)
     top.row_dimensions[n].height = 29
-widths(top, [46, 17, 17, 21, 21, 36])
+widths(top, [40, 17, 19, 17, 21, 25, 25])
 landscape(top)
 
 # Sheet 2: round 2, after fixing the causes of the failures
-new = book.create_sheet("Improved version", 1)
+new = book.create_sheet("Round 2, all 45", 1)
 unseen = json.loads((HERE / "unseen_questions.json").read_text(encoding="utf-8"))
 put(new, "A1", "Round 2: fixing the causes, then testing on questions neither version had seen", bold=True, size=15, wrap=False)
-put(new, "A2", "First version = the After version on the Summary sheet. The 20 new questions were saved before the improved version was written, and it was tested on them once.", wrap=False)
-FIRST_Q, LAST_Q = 26, 26 + len(questions) - 1
-FIRST_U, LAST_U = LAST_Q + 1, LAST_Q + len(unseen)
+put(new, "A2", "First version = the round 1 version after the one change. The 20 new questions were saved before the improved version was written, and it was tested on them once.", wrap=False)
+assert (LAST_Q - FIRST_Q + 1, LAST_U - FIRST_U + 1) == (len(questions), len(unseen))
 header(new, 4, ["", "", "Measure", "Original 25: first version", "Original 25: improved", "Unseen 20: first version",
                 "Unseen 20: improved", "All 45: first version", "All 45: improved", "All 45: improved, CPU only"])
 areas = {"D": ("F", "K", FIRST_Q, LAST_Q), "E": ("H", "L", FIRST_Q, LAST_Q), "F": ("F", "K", FIRST_U, LAST_U),
@@ -247,7 +285,6 @@ widths(new, [6, 11, 36, 30, 36, 13, 38, 13, 13, 38, 9, 10, 36, 13, 9])
 for letter in "FHN":
     colour_marks(new, f"{letter}{FIRST_Q}:{letter}{LAST_U}")
 landscape(new)
-put(top, "A4", "=\"Round 2 (next sheet) fixed most failures. On 20 unseen questions: \"&'Improved version'!F5&\" correct before the fixes, \"&'Improved version'!G5&\" after.\"", bold=True, color="1F3A68", wrap=False)
 
 book.save(HERE / "evaluation_sheet.xlsx")
 print("Saved", HERE / "evaluation_sheet.xlsx")
