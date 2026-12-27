@@ -111,7 +111,7 @@ There is no ready download for Intel Macs. Install llama.cpp yourself and put `l
 
 ## AI tools used
 
-Claude Code (Claude Opus 5.6) wrote most of the code, drafted the questions, gave the first marks, researched the universities and drafted this page, under my direction and review. Each set of questions was saved before the version it tests was run.
+Claude code is used for most of the code writing while the original idea, guidance, direction and next steps were planned by me.
 
 ## Sources and licences
 
