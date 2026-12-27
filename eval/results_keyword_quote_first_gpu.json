@@ -4,9 +4,9 @@
   "prompt": "quote_first",
   "device": "gpu",
   "machine": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-  "startup_seconds": 5.2,
-  "average_seconds": 3.35,
-  "slowest_seconds": 7.58,
+  "startup_seconds": 4.1,
+  "average_seconds": 1.23,
+  "slowest_seconds": 2.63,
   "peak_ram_mb": 2551,
   "auto_correct": 18,
   "questions": 25
@@ -40,7 +40,7 @@
     }
    ],
    "refused": false,
-   "seconds": 4.56,
+   "seconds": 1.72,
    "pages_found": [
     15,
     19,
@@ -90,7 +90,7 @@
     }
    ],
    "refused": false,
-   "seconds": 7.58,
+   "seconds": 2.46,
    "pages_found": [
     20,
     147,
@@ -134,7 +134,7 @@
     }
    ],
    "refused": false,
-   "seconds": 2.08,
+   "seconds": 0.74,
    "pages_found": [
     96,
     137,
@@ -179,7 +179,7 @@
     }
    ],
    "refused": false,
-   "seconds": 2.98,
+   "seconds": 1.26,
    "pages_found": [
     21,
     72,
@@ -222,7 +222,7 @@
     }
    ],
    "refused": false,
-   "seconds": 2.35,
+   "seconds": 0.83,
    "pages_found": [
     21,
     21,
@@ -269,7 +269,7 @@
     }
    ],
    "refused": false,
-   "seconds": 3.51,
+   "seconds": 1.22,
    "pages_found": [
     115,
     115,
@@ -312,7 +312,7 @@
     }
    ],
    "refused": false,
-   "seconds": 3.89,
+   "seconds": 1.42,
    "pages_found": [
     5,
     7,
@@ -357,7 +357,7 @@
     }
    ],
    "refused": false,
-   "seconds": 2.97,
+   "seconds": 1.06,
    "pages_found": [
     15,
     79,
@@ -402,7 +402,7 @@
     }
    ],
    "refused": false,
-   "seconds": 2.58,
+   "seconds": 0.99,
    "pages_found": [
     20,
     20,
@@ -449,7 +449,7 @@
     }
    ],
    "refused": false,
-   "seconds": 2.26,
+   "seconds": 0.97,
    "pages_found": [
     7,
     9,
@@ -500,7 +500,7 @@
     }
    ],
    "refused": false,
-   "seconds": 7.16,
+   "seconds": 2.63,
    "pages_found": [
     15,
     19,
@@ -546,7 +546,7 @@
     }
    ],
    "refused": false,
-   "seconds": 3.07,
+   "seconds": 1.19,
    "pages_found": [
     21,
     72,
@@ -591,12 +591,12 @@
     },
     {
      "number": 3,
-     "words": "SEMESTER VII\\nS.No. Course Code Course Title Weekly Hours L T P C\\n1 XXNNN Professional Elective –III (At least one out of Computer Vision and Image Processing/NLP/Speech Processing) 3 3 0 0 3",
+     "words": "SEMESTER VII S.No. Course Code Course Title Weekly Hours L T P C 1 XXNNN Professional Elective –III (At least one out of Computer Vision and Image Processing/NLP/Speech Processing) 3 3 0 0 3",
      "verified": false
     }
    ],
    "refused": false,
-   "seconds": 4.78,
+   "seconds": 1.74,
    "pages_found": [
     18,
     121,
@@ -647,7 +647,7 @@
     }
    ],
    "refused": false,
-   "seconds": 3.12,
+   "seconds": 1.16,
    "pages_found": [
     19,
     122,
@@ -698,7 +698,7 @@
     }
    ],
    "refused": false,
-   "seconds": 3.22,
+   "seconds": 1.13,
    "pages_found": [
     49,
     16,
@@ -749,7 +749,7 @@
     }
    ],
    "refused": false,
-   "seconds": 3.07,
+   "seconds": 1.0,
    "pages_found": [
     85,
     19,
@@ -799,7 +799,7 @@
     }
    ],
    "refused": false,
-   "seconds": 3.54,
+   "seconds": 1.12,
    "pages_found": [
     21,
     5,
@@ -851,7 +851,7 @@
     }
    ],
    "refused": false,
-   "seconds": 4.52,
+   "seconds": 1.75,
    "pages_found": [
     96,
     97,
@@ -899,7 +899,7 @@
     }
    ],
    "refused": false,
-   "seconds": 5.06,
+   "seconds": 2.14,
    "pages_found": [
     19,
     93,
@@ -943,7 +943,7 @@
     }
    ],
    "refused": false,
-   "seconds": 3.48,
+   "seconds": 1.18,
    "pages_found": [
     131,
     131,
@@ -968,7 +968,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 1.39,
+   "seconds": 0.46,
    "pages_found": [
     15,
     154,
@@ -990,7 +990,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 0.96,
+   "seconds": 0.37,
    "pages_found": [
     38,
     152,
@@ -1012,7 +1012,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 1.12,
+   "seconds": 0.42,
    "pages_found": [
     7,
     148,
@@ -1045,7 +1045,7 @@
     }
    ],
    "refused": false,
-   "seconds": 3.13,
+   "seconds": 1.26,
    "pages_found": [
     21,
     72,
@@ -1069,7 +1069,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 1.35,
+   "seconds": 0.43,
    "pages_found": [
     103,
     131,

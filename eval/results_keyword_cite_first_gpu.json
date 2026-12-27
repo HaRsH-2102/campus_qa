@@ -4,9 +4,9 @@
   "prompt": "cite_first",
   "device": "gpu",
   "machine": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-  "startup_seconds": 5.2,
-  "average_seconds": 1.51,
-  "slowest_seconds": 2.41,
+  "startup_seconds": 3.8,
+  "average_seconds": 0.55,
+  "slowest_seconds": 0.89,
   "peak_ram_mb": 2551,
   "auto_correct": 12,
   "questions": 25
@@ -29,7 +29,7 @@
    "answer": "[2] [2]",
    "quotes": [],
    "refused": false,
-   "seconds": 1.48,
+   "seconds": 0.44,
    "pages_found": [
     15,
     19,
@@ -67,7 +67,7 @@
    "answer": "[1] [2] The Induction program is a Three-week duration mandatory program.",
    "quotes": [],
    "refused": false,
-   "seconds": 1.21,
+   "seconds": 0.55,
    "pages_found": [
     20,
     147,
@@ -100,7 +100,7 @@
    "answer": "[4]",
    "quotes": [],
    "refused": false,
-   "seconds": 0.79,
+   "seconds": 0.37,
    "pages_found": [
     96,
     137,
@@ -133,7 +133,7 @@
    "answer": "[1] [4] For theory courses, the weightage of internal assessment is 25% and for the end semester exam is 75%.",
    "quotes": [],
    "refused": false,
-   "seconds": 1.46,
+   "seconds": 0.69,
    "pages_found": [
     21,
     72,
@@ -165,7 +165,7 @@
    "answer": "[2] A student gets grade DD/D for 75 marks.",
    "quotes": [],
    "refused": false,
-   "seconds": 1.06,
+   "seconds": 0.43,
    "pages_found": [
     21,
     21,
@@ -200,7 +200,7 @@
    "answer": "[2] [4] [3] [4] [4]",
    "quotes": [],
    "refused": false,
-   "seconds": 2.24,
+   "seconds": 0.53,
    "pages_found": [
     115,
     115,
@@ -233,7 +233,7 @@
    "answer": "[5] [Prof. Anil D. Sahasrabudhe]",
    "quotes": [],
    "refused": false,
-   "seconds": 1.42,
+   "seconds": 0.42,
    "pages_found": [
     5,
     7,
@@ -266,7 +266,7 @@
    "answer": "[2] One hour of practical work per week is equal to one credit.",
    "quotes": [],
    "refused": false,
-   "seconds": 1.14,
+   "seconds": 0.45,
    "pages_found": [
     15,
     79,
@@ -299,7 +299,7 @@
    "answer": "[1] [3] It is mandatory to arrange one industrial visit every semester for the students of each branch.",
    "quotes": [],
    "refused": false,
-   "seconds": 1.44,
+   "seconds": 0.58,
    "pages_found": [
     20,
     20,
@@ -335,7 +335,7 @@
    "answer": "[2] [3] The committee for model curriculum included Prof. Rajat Moona from IIT Bhilai and Prof. Uday B. Desai from IIT Hyderabad.",
    "quotes": [],
    "refused": false,
-   "seconds": 1.61,
+   "seconds": 0.7,
    "pages_found": [
     7,
     9,
@@ -375,7 +375,7 @@
    "answer": "[2] [4] The Program Core Courses (54 credits) carry the most credits, which is about 33% of the total 163 credits.",
    "quotes": [],
    "refused": false,
-   "seconds": 2.1,
+   "seconds": 0.74,
    "pages_found": [
     15,
     19,
@@ -411,7 +411,7 @@
    "answer": "[1] The student has to obtain at least 40% marks individually both in internal assessment and end semester exams to pass.",
    "quotes": [],
    "refused": false,
-   "seconds": 1.73,
+   "seconds": 0.62,
    "pages_found": [
     21,
     72,
@@ -449,7 +449,7 @@
    "answer": "[2] Professional Elective III must be chosen from Computer Vision and Image processing, Natural Language Processing, or Speech Processing.",
    "quotes": [],
    "refused": false,
-   "seconds": 2.12,
+   "seconds": 0.69,
    "pages_found": [
     18,
     121,
@@ -488,7 +488,7 @@
    "answer": "[3] [4] Summer Internship I carries 1.5 credits and lasts for 3 to 4 weeks, while Summer Internship II carries 3 credits and also lasts for 3 to 4 weeks.",
    "quotes": [],
    "refused": false,
-   "seconds": 2.41,
+   "seconds": 0.89,
    "pages_found": [
     19,
     122,
@@ -528,7 +528,7 @@
    "answer": "HS104 Design Thinking is taught in Semester I [1] and Semester II [2].",
    "quotes": [],
    "refused": false,
-   "seconds": 1.68,
+   "seconds": 0.58,
    "pages_found": [
     49,
     16,
@@ -568,7 +568,7 @@
    "answer": "[3] The document states that Project II is worth 7 credits. [3]",
    "quotes": [],
    "refused": false,
-   "seconds": 1.74,
+   "seconds": 0.54,
    "pages_found": [
     85,
     19,
@@ -606,7 +606,7 @@
    "answer": "The highest total credits are in the 4th semester [4], and the lowest total credits are in the 1st semester [1].",
    "quotes": [],
    "refused": false,
-   "seconds": 2.02,
+   "seconds": 0.72,
    "pages_found": [
     21,
     5,
@@ -647,7 +647,7 @@
    "answer": "[1] [2] The course names Spark, Storm, Giraph and Hive as newer big data systems competing to replace Hadoop.",
    "quotes": [],
    "refused": false,
-   "seconds": 1.67,
+   "seconds": 0.63,
    "pages_found": [
     96,
     97,
@@ -684,7 +684,7 @@
    "answer": "[2] and [3]",
    "quotes": [],
    "refused": false,
-   "seconds": 1.52,
+   "seconds": 0.46,
    "pages_found": [
     19,
     93,
@@ -717,7 +717,7 @@
    "answer": "[2] [3]",
    "quotes": [],
    "refused": false,
-   "seconds": 1.17,
+   "seconds": 0.39,
    "pages_found": [
     131,
     131,
@@ -742,7 +742,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 1.16,
+   "seconds": 0.45,
    "pages_found": [
     15,
     154,
@@ -764,7 +764,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 0.89,
+   "seconds": 0.38,
    "pages_found": [
     38,
     152,
@@ -786,7 +786,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 0.96,
+   "seconds": 0.41,
    "pages_found": [
     7,
     148,
@@ -808,7 +808,7 @@
    "answer": "[2] The minimum attendance percentage required to avoid the FR (Fail due to shortage of attendance) grade is not specified in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 1.49,
+   "seconds": 0.64,
    "pages_found": [
     21,
     72,
@@ -832,7 +832,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 1.36,
+   "seconds": 0.42,
    "pages_found": [
     103,
     131,

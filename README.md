@@ -36,7 +36,7 @@ No graphics card is needed. If answers look broken, your graphics driver may be 
 | Partly correct | 4 | 1 |
 | No usable answer | 5 | 0 |
 | Made something up | 4 of 25 (16%) | **6 of 25 (24%)** |
-| Average response time | 1.5 s | 3.3 s |
+| Average response time | 0.6 s | 1.2 s |
 | Peak memory (RAM) | 2.6 GB | 2.6 GB |
 
 The change gave more right answers, but also two more confident wrong ones. All 25 questions, answers and marks are in [eval/evaluation_sheet.xlsx](eval/evaluation_sheet.xlsx).
@@ -45,8 +45,8 @@ The change gave more right answers, but also two more confident wrong ones. All 
 
 | | Correct | Made up | Average time | RAM |
 |---|---|---|---|---|
-| Add a second search model (hybrid search) | 17 | 8 | 4.1 s | 2.7 GB |
-| Shipped version without a graphics card | 16 | 8 | 19.2 s | 4.1 GB |
+| Add a second search model (hybrid search) | 17 | 8 | 1.3 s | 2.7 GB |
+| Shipped version without a graphics card | 16 | 8 | 13.3 s | 4.1 GB |
 
 Hybrid search did not help, so I left it out.
 
@@ -85,7 +85,7 @@ A new run overwrites the saved results file. Answers can differ a little between
 ## Limits
 
 - Tested only on Windows 11 with an Intel i7-14650HX, 16 GB RAM and an RTX 4060. The Mac (Apple chip) and Linux downloads are set up but not tested.
-- All times were measured on battery. When the battery fell to 25%, Windows slowed the graphics card and answers took 7 to 15 seconds.
+- Times were measured with the laptop plugged in. On battery the same answers took about 3 seconds, and 7 to 15 seconds at 25% charge, because Windows slows the graphics card.
 - 25 questions is a small test. One answer moves the score by 4 points.
 - English only. Tables are its weak spot.
 

@@ -179,7 +179,7 @@ put(top, "A31", "How it was measured", bold=True, size=12)
 how = ["The 25 questions and their answers were written and saved before the assistant was run even once. Prompt changes were tried on 7 separate practice questions, not on these 25.",
        "Claude (AI) drafted the questions and gave the first marks by comparing each answer with the PDF page. Correct means fully correct. Made up means stated as fact when the document says otherwise, which includes misread tables.",
        "25 questions is a small test: one answer moves the score by 4 points. Run the same test again with eval/evaluate.py.",
-       "Laptop: Intel i7-14650HX, 16 GB RAM, NVIDIA RTX 4060 8 GB, Windows 11. Memory is main memory (RAM) of the model process and does not include graphics card memory. Blue figures were measured by the test script and typed in."]
+       "Laptop: Intel i7-14650HX, 16 GB RAM, NVIDIA RTX 4060 8 GB, Windows 11, plugged in. On battery the same answers were about 3 times slower. Memory is main memory (RAM) of the model process and does not include graphics card memory. Blue figures were measured by the test script and typed in."]
 for n, text in enumerate(how, 32):
     top.merge_cells(f"A{n}:F{n}")
     put(top, f"A{n}", text)

@@ -4,10 +4,10 @@
   "prompt": "quote_first",
   "device": "cpu",
   "machine": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
-  "startup_seconds": 5.3,
-  "average_seconds": 19.16,
-  "slowest_seconds": 34.54,
-  "peak_ram_mb": 4138,
+  "startup_seconds": 3.9,
+  "average_seconds": 13.34,
+  "slowest_seconds": 24.0,
+  "peak_ram_mb": 4136,
   "auto_correct": 17,
   "questions": 25
  },
@@ -40,7 +40,7 @@
     }
    ],
    "refused": false,
-   "seconds": 19.76,
+   "seconds": 17.3,
    "pages_found": [
     15,
     19,
@@ -90,7 +90,7 @@
     }
    ],
    "refused": false,
-   "seconds": 24.85,
+   "seconds": 24.0,
    "pages_found": [
     20,
     147,
@@ -134,7 +134,7 @@
     }
    ],
    "refused": false,
-   "seconds": 12.77,
+   "seconds": 12.67,
    "pages_found": [
     96,
     137,
@@ -179,7 +179,7 @@
     }
    ],
    "refused": false,
-   "seconds": 17.13,
+   "seconds": 16.34,
    "pages_found": [
     21,
     72,
@@ -222,7 +222,7 @@
     }
    ],
    "refused": false,
-   "seconds": 12.77,
+   "seconds": 12.03,
    "pages_found": [
     21,
     21,
@@ -264,7 +264,7 @@
     }
    ],
    "refused": false,
-   "seconds": 15.85,
+   "seconds": 14.91,
    "pages_found": [
     115,
     115,
@@ -306,7 +306,7 @@
     }
    ],
    "refused": false,
-   "seconds": 14.91,
+   "seconds": 13.25,
    "pages_found": [
     5,
     7,
@@ -350,7 +350,7 @@
     }
    ],
    "refused": false,
-   "seconds": 14.32,
+   "seconds": 12.14,
    "pages_found": [
     15,
     79,
@@ -395,7 +395,7 @@
     }
    ],
    "refused": false,
-   "seconds": 14.71,
+   "seconds": 12.9,
    "pages_found": [
     20,
     20,
@@ -442,7 +442,7 @@
     }
    ],
    "refused": false,
-   "seconds": 13.55,
+   "seconds": 10.97,
    "pages_found": [
     7,
     9,
@@ -493,7 +493,7 @@
     }
    ],
    "refused": false,
-   "seconds": 26.25,
+   "seconds": 20.05,
    "pages_found": [
     15,
     19,
@@ -540,7 +540,7 @@
     }
    ],
    "refused": false,
-   "seconds": 17.72,
+   "seconds": 12.02,
    "pages_found": [
     21,
     72,
@@ -590,7 +590,7 @@
     }
    ],
    "refused": false,
-   "seconds": 24.48,
+   "seconds": 16.45,
    "pages_found": [
     18,
     121,
@@ -640,7 +640,7 @@
     }
    ],
    "refused": false,
-   "seconds": 21.83,
+   "seconds": 14.35,
    "pages_found": [
     19,
     122,
@@ -691,7 +691,7 @@
     }
    ],
    "refused": false,
-   "seconds": 21.07,
+   "seconds": 13.14,
    "pages_found": [
     49,
     16,
@@ -742,7 +742,7 @@
     }
    ],
    "refused": false,
-   "seconds": 21.7,
+   "seconds": 11.56,
    "pages_found": [
     85,
     19,
@@ -792,7 +792,7 @@
     }
    ],
    "refused": false,
-   "seconds": 25.96,
+   "seconds": 13.26,
    "pages_found": [
     21,
     5,
@@ -844,7 +844,7 @@
     }
    ],
    "refused": false,
-   "seconds": 28.44,
+   "seconds": 13.57,
    "pages_found": [
     96,
     97,
@@ -892,7 +892,7 @@
     }
    ],
    "refused": false,
-   "seconds": 34.54,
+   "seconds": 17.73,
    "pages_found": [
     19,
     93,
@@ -936,7 +936,7 @@
     }
    ],
    "refused": false,
-   "seconds": 17.26,
+   "seconds": 11.04,
    "pages_found": [
     131,
     131,
@@ -961,7 +961,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 15.39,
+   "seconds": 8.98,
    "pages_found": [
     15,
     154,
@@ -983,7 +983,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 13.55,
+   "seconds": 6.81,
    "pages_found": [
     38,
     152,
@@ -1005,7 +1005,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 14.08,
+   "seconds": 7.81,
    "pages_found": [
     7,
     148,
@@ -1038,7 +1038,7 @@
     }
    ],
    "refused": false,
-   "seconds": 20.93,
+   "seconds": 11.69,
    "pages_found": [
     21,
     72,
@@ -1062,7 +1062,7 @@
    "answer": "This is not in the document.",
    "quotes": [],
    "refused": true,
-   "seconds": 15.27,
+   "seconds": 8.59,
    "pages_found": [
     103,
     131,
